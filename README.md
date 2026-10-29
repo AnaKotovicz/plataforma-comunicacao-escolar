@@ -1,17 +1,66 @@
-<h1 align="center">CEPI Social</h1>
+# Cepidit 🚀 - Plataforma Social Educacional
 
-<p align="center">
-  <strong>Rede social escolar desenvolvida para o colégio CEPI de Aracaju,
-  inspirada em conceitos de comunidades e fóruns como o Reddit.</strong>
-</p>
+O **Cepidit** é uma plataforma educacional moderna projetada para conectar Alunos, Professores e Pais/Responsáveis em uma única interface adaptativa e intuitiva.
 
-<p align="center"> 
-  <img src="https://img.shields.io/badge/Status-Em%20Desenvolvimento-yellow" alt="Status"> 
-  <img src="https://img.shields.io/badge/HTML-E34F26?logo=html5&logoColor=white" alt="HTML"> 
-  <img src="https://img.shields.io/badge/CSS-1572B6?logo=css3&logoColor=white" alt="CSS"> 
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black" alt="JavaScript"> 
-</p>
+---
 
-📌 Sobre o projeto
+## 🛠️ Tecnologias Utilizadas
 
-Este projeto foi criado com o objetivo de estender e fortalecer a comunicação entre alunos, pais e a instituição de ensino, criando um ambiente que facilite a troca de informações e o acompanhamento da vida escolar.
+- **Framework:** [Next.js](https://nextjs.org/) (App Router)
+- **Linguagem:** TypeScript
+- **Estilização:** Tailwind CSS v4
+- **Ícones:** Lucide React
+
+---
+
+## 📋 Pré-requisitos
+
+Antes de iniciar, certifique-se de ter instalado em sua máquina:
+
+- [Node.js](https://nodejs.org/) (Versão 18.x ou superior recomendada)
+- [Git](https://git-scm.com/)
+- Gerenciador de pacotes (`npm`, `yarn` ou `pnpm`)
+
+---
+
+## 🚀 Como Baixar e Rodar o Projeto Localmente
+
+### 1. Clonar o repositório
+Abra o terminal e execute o comando para clonar o projeto para sua máquina:
+```bash
+git clone https://github.com/AnaKotovicz/plataforma-comunicacao-escolar.git
+```
+
+### 2. Acessar a pasta do projeto
+```bash
+cd riseup-app
+```
+
+### 3. Instalar as dependências
+```bash
+npm install
+```
+
+### 4. Executar o servidor de desenvolvimento
+Inicie a aplicação em ambiente local:
+```bash
+npm run dev
+```
+
+### 5. Acessar no navegador
+Abra seu navegador e acesse o endereço:
+```bash
+http://localhost:3000
+```
+---
+
+## 👥 Créditos e Agradecimentos
+
+Este projeto foi desenvolvido como requisito de avaliação para o curso de **Ciência da Computação** na **Universidade Tiradentes**.
+
+- **Disciplina:** Residência I
+- **Desenvolvedor(es):**
+  - Squad 41
+
+**Agradecimentos:**  
+Agradecemos à instituição **Universidade Tiradentes** e aos mentores pelo suporte técnico e pelas orientações ao longo da construção da plataforma RiseUp.
