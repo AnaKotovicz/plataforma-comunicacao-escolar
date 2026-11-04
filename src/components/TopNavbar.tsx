@@ -76,7 +76,7 @@ export function TopNavbar() {
 
   const unreadCount = notifications.filter((n) => n.unread).length;
 
-  // Atalhos de teclado (Escape e Cmd+K / Ctrl+K)
+  // Atalhos para o teclado (Escape e Cmd+K / Ctrl+K)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -98,7 +98,7 @@ export function TopNavbar() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  // Fechar popovers ao clicar fora
+  // Função para fechar popovers ao clicar fora
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       const target = e.target as Node;
@@ -236,7 +236,7 @@ export function TopNavbar() {
                   </button>
                 ) : (
                   <kbd className="mr-2.5 text-[10px] font-medium text-content-disabled bg-surface-card border border-surface-border px-1.5 py-0.5 rounded shadow-card pointer-events-none">
-                    ⌘K
+                    P
                   </kbd>
                 )}
               </div>
@@ -371,7 +371,7 @@ export function TopNavbar() {
               )}
             </div>
 
-            {/* Divisor Visual Sutil */}
+            {/* Divisor Visual */}
             <div className="hidden sm:block h-5 w-px bg-surface-border my-auto mx-0.5" />
 
             {/* Menu do Perfil de Usuário */}
@@ -389,11 +389,11 @@ export function TopNavbar() {
                 }`}
               >
                 <div className="w-8 h-8 rounded-lg bg-brand-soft text-brand-dark font-bold text-xs flex items-center justify-center border border-brand/20">
-                  HA
+                  PM
                 </div>
                 <div className="hidden sm:flex flex-col text-left">
                   <span className="text-xs font-semibold text-content-primary leading-tight">
-                    Helena Alves
+                    Pedro Marques
                   </span>
                   <span className="text-[10px] font-medium text-content-secondary leading-none mt-0.5">
                     {roleDisplayLabel}
@@ -412,10 +412,10 @@ export function TopNavbar() {
                   {/* Cabeçalho do Usuário */}
                   <div className="px-3 py-2.5 bg-surface-subtle rounded-lg border border-surface-border/60 mb-1">
                     <p className="text-xs font-semibold text-content-primary">
-                      Helena Alves
+                      Pedro Marques
                     </p>
                     <p className="text-[11px] text-content-secondary truncate mt-0.5">
-                      helena.alves@cepi.edu.br
+                      pedro.marques@cepi.edu.br
                     </p>
                     <div className="mt-2">
                       <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-brand-soft text-brand-dark">
@@ -527,7 +527,7 @@ export function TopNavbar() {
 
           <div className="pt-2 border-t border-surface-border">
             <div className="flex items-center justify-between text-xs text-content-secondary px-1">
-              <span>Conectado como <strong>Helena Alves</strong></span>
+              <span>Conectado como <strong>Pedro Marques</strong></span>
               <button
                 type="button"
                 className="text-status-error font-semibold flex items-center gap-1 hover:underline"
