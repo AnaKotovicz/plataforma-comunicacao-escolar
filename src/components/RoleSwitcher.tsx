@@ -12,6 +12,8 @@ export interface RoleConfig {
   icon: React.ComponentType<{ className?: string }>;
 }
 
+  // Lista de papéis disponíveis na aplicação, com suas informações de exibição
+
 export const ROLES: RoleConfig[] = [
   {
     id: "ALUNO",
@@ -83,7 +85,7 @@ export function RoleSwitcher({
                       : "bg-surface-subtle text-content-secondary"
                   }`}
                 >
-                  <Icon className="w-4 h-4 stroke-[2]" />
+                  <Icon className="w-4 h-4 stroke-2" />
                 </div>
                 <div>
                   <div className="font-semibold text-xs text-content-primary flex items-center gap-2">
