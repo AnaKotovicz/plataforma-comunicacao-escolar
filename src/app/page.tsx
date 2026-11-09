@@ -19,8 +19,8 @@ export default function Home() {
 
         <SidebarEsquerda activeTab={activeTab} onTabChange={setActiveTab} />
         {activeTab === "feed" && <Feed />}
-        {activeTab === "Perfil" && <Perfil />}
-        {activeTab !== "feed" && activeTab !== "Perfil" && (
+        {activeTab === "perfil" && <Perfil />}
+        {activeTab !== "feed" && activeTab !== "perfil" && (
         <div className="flex-1 max-w-2xl mx-auto w-full text-center py-10 text-content-secondary">
           Em construção...
           </div>
