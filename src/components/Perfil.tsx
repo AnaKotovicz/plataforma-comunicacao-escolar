@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { Star } from "lucide-react";
 
 export function Perfil() {
   return (
@@ -19,7 +20,7 @@ export function Perfil() {
               <div className="w-24 h-24 rounded-full bg-brand text-white font-bold text-3xl flex items-center justify-center border-4 border-surface-card shadow-sm shrink-0">
               PM
               </div>
-                {/* 4. Textos (Nome e Série) que ficarão ao lado do Avatar */}
+                {/* Textos (Nome e Série) que ficarão ao lado do Avatar */}
                 <div className="flex-1 pb-2">
                 <h1 className="text-xl font-bold text-content-primary">
                 Pedro Marques
@@ -28,13 +29,43 @@ export function Perfil() {
                 2º Ano B — Ensino Médio
                 </p>
                 </div>
-                  {/* 5. Botão de Editar Perfil (Alinhado à direita) */}
+                  {/* Botão de Editar Perfil (Alinhado à direita) */}
                   <div className="pb-2">
                   <button type="button" className="px-4 py-1.5 border border-surface-border rounded-lg text-xs font-semibold text-content-secondary hover:bg-surface-subtle hover:text-content-primary transition-colors">
                   Editar Perfil
                   </button>
-                  </div>
+                  </div>  {/*Fim dessa parte de card do perfil*/}
 
-          </div>        
+                    {/* CARD DE NÍVEL E XP */}
+                    <div className="bg-surface-card rounded-2xl shadow-card border border-surface-border p-5 space-y-4">
+                      {/* Informações do Nível */}
+                      <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-3">
+                        {/* Ícone de Estrela */}
+                        <Star className="w-7 h-7 fill-yellow-400 text-yellow-400 drop-shadow-sm" />
+                        <div>
+                          {/* Textos */}
+                          <h3 className="text-sm font-bold text-content-primary">
+                          Nível 4 — Colaborador Acadêmico
+                          </h3>
+                          <p className="text-[11px] text-content-secondary mt-0.5">
+                          720 / 1000 XP para o próximo nível
+                          </p>
+                          </div>
+                          </div>
+                            {/* Badge "Nv. 4" (Selo verde à direita) */}
+                            <span className="bg-brand text-white text-xs font-bold px-3 py-1 rounded-full shadow-sm">
+                            Nv. 4
+                            </span>
+                            </div>
+                              {/* Barra de Progresso */}
+                              <div className="h-2.5 w-full bg-surface-subtle rounded-full overflow-hidden border border-surface-border/50">
+                              <div 
+                              className="h-full bg-brand rounded-full transition-all duration-500" 
+                              style={{ width: "72%" }}
+                              ></div>
+                              </div>    
+      </div> {/* Fim do Card de Nível */}
+      </div> /* Fim da div principal */        
   );
 }
