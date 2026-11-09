@@ -9,12 +9,17 @@ import {
   ShieldCheck,
   Bot,
 } from "lucide-react";
-import { useState } from "react";
 import { useRole } from "../context/RoleContext";
 
-export function SidebarEsquerda() {
+// Criei a interface para receber os dados da página pq o usestate tava preso aq e a pagina n sabe oq foi clicado
+interface SidebarEsquerdaI {
+  activeTab: string;
+  onTabChange: (tab: string) => void;
+}
+
+// Chama activeTab e onTabChange aqui
+export function SidebarEsquerda({activeTab, onTabChange}: SidebarEsquerdaI) {
   const { role } = useRole();
-  const [activeTab, setActiveTab] = useState("feed");
 
   // Itens comuns da navegação (Todos as "visões" tem acesso a esses itens)
   const baseMenuItems = [
@@ -58,7 +63,7 @@ export function SidebarEsquerda() {
           return (
             <button
               key={item.id}
-              onClick={() => setActiveTab(item.id)}
+              onClick={() => onTabChange(item.id)}
               className={`w-full flex items-center justify-between px-4 py-3 rounded-xl text-xs font-semibold transition-all select-none ${
                 isActive
                   ? "bg-brand-soft text-brand-dark border border-brand/30 shadow-card"

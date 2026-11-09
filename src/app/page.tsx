@@ -1,23 +1,32 @@
 "use client";
 
+import { useState } from "react"; // Importei o useState
 import { SidebarEsquerda } from "../components/SidebarEsquerda";
 import { Feed } from "../components/Feed";
 import { SidebarDireita } from "../components/SidebarDireita";
 import { useRole } from "../context/RoleContext";
+import { Perfil } from "../components/Perfil"; // Importei o novo componente
 
 
 export default function Home() {
   const { role } = useRole();
 
+  const [activeTab, setActiveTab] = useState("feed");
   return (
     <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-
       {/* Grid com 3 Colunas (Sidebar Esquerda + Feed + Sidebar Direita) */}
       <div className="flex gap-6 items-start">
-        <SidebarEsquerda />
-        <Feed />
-        <SidebarDireita />
-      </div>  
+
+        <SidebarEsquerda activeTab={activeTab} onTabChange={setActiveTab} />
+        {activeTab === "feed" && <Feed />}
+        {activeTab === "Perfil" && <Perfil />}
+        {activeTab !== "feed" && activeTab !== "Perfil" && (
+        <div className="flex-1 max-w-2xl mx-auto w-full text-center py-10 text-content-secondary">
+          Em construção...
+          </div>
+        )}
+    <SidebarDireita />
+    </div>  
     </main>
   );
 }
