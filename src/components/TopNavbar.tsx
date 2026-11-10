@@ -178,13 +178,13 @@ export function TopNavbar() {
               </div>
               <div className="flex items-center">
                 <span className="text-lg font-bold tracking-tight text-content-primary">
-                  Rise<span className="text-brand">Up</span>
+                  Cepi<span className="text-brand">dit</span>
                 </span>
                 
                 {/* Separador e Instituição */}
                 <div className="hidden lg:flex items-center gap-2 border-l border-surface-border pl-3 ml-3">
                   <span className="text-[11px] font-medium text-content-secondary tracking-wide">
-                    CEPI Social
+                    CEPI Expansão Rede Social
                   </span>
                 </div>
               </div>
