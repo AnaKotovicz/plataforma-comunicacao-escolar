@@ -1,7 +1,7 @@
 "use client";
 
 import { useRole } from "../context/RoleContext";
-import { Calendar, Users, Sparkles } from "lucide-react";
+import { Calendar, Users } from "lucide-react";
 
 export function SidebarDireita() {
   const { role } = useRole();
@@ -53,34 +53,6 @@ export function SidebarDireita() {
 
   return (
     <aside className="w-72 shrink-0 hidden lg:block space-y-6">
-      {/* Widget Exclusivo: Moderação com IA (Apenas para Visão dos Professores) */}
-      {role === "PROFESSOR" && (
-        <div className="bg-surface-card p-5 rounded-2xl border border-brand/30 shadow-card space-y-3 bg-gradient-to-br from-brand-soft/20 via-surface-card to-surface-card">
-          <div className="flex items-center justify-between">
-            <h3 className="text-xs font-bold text-content-primary uppercase tracking-wider flex items-center gap-2">
-              <Sparkles className="w-3.5 h-3.5 text-brand" />
-              <span>Moderação com IA</span>
-            </h3>
-            <span className="text-[10px] font-bold bg-brand-soft text-brand-dark px-2 py-0.5 rounded-full">
-              Ativa
-            </span>
-          </div>
-          <p className="text-xs text-content-secondary leading-relaxed">
-            Assistente inteligente monitorando as interações no mural para prevenir ofensas e sinalizar dúvidas prioritárias.
-          </p>
-          <div className="pt-2 border-t border-dashed border-surface-border space-y-2 text-xs">
-            <div className="flex justify-between items-center text-content-secondary">
-              <span>Filtro de Linguagem</span>
-              <span className="font-semibold text-emerald-600">● 100% Seguro</span>
-            </div>
-            <div className="flex justify-between items-center text-content-secondary">
-              <span>Dúvidas prioritárias</span>
-              <span className="font-semibold text-content-primary">1 detectada</span>
-            </div>
-          </div>
-        </div>
-      )}
-
       {/* Widget 1: Próximos Eventos */}
       <div className="bg-surface-card p-5 rounded-2xl border border-surface-border shadow-card space-y-4">
         <h3 className="text-xs font-bold text-content-secondary uppercase tracking-wider flex items-center gap-2">
