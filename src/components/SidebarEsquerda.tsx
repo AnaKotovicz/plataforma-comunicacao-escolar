@@ -1,15 +1,29 @@
 "use client";
 
+import { useState } from "react";
 import {
   Home,
   Users,
   HelpCircle,
   User,
-  Sparkles,
-  ShieldCheck,
-  Bot,
+  ChevronDown,
+  NotebookText,
+  Megaphone,
+  Calendar,
+  ClipboardList,
+  Clock,
+  BookOpen,
+  FileCheck,
+  NotebookPen,
+  AlertCircle,
+  Settings,
+  LogOut,
 } from "lucide-react";
+<<<<<<< HEAD
 import { useRole } from "../context/RoleContext";
+=======
+import { useRole } from "@/context/RoleContext";
+>>>>>>> develop
 
 // Criei a interface para receber os dados da página pq o usestate tava preso aq e a pagina n sabe oq foi clicado
 interface SidebarEsquerdaI {
@@ -20,107 +34,175 @@ interface SidebarEsquerdaI {
 // Chama activeTab e onTabChange aqui
 export function SidebarEsquerda({activeTab, onTabChange}: SidebarEsquerdaI) {
   const { role } = useRole();
+<<<<<<< HEAD
+=======
+  const [activeTab, setActiveTab] = useState("feed");
+  const [isAcademicoOpen, setIsAcademicoOpen] = useState(true);
+>>>>>>> develop
 
-  // Itens comuns da navegação (Todos as "visões" tem acesso a esses itens)
-  const baseMenuItems = [
-    { id: "feed", label: "Início (Feed)", icon: Home },
-    { id: "comunidades", label: "Hub de Comunidades", icon: Users },
-  ];
-
-  // Regra 3: Na visão dos pais RETIRAR o card/item de "Tirar-Dúvidas" (apenas Aluno e Professor acessam)
+  // Itens comuns da navegação principal
   const canAccessDuvidas = role !== "PAI";
 
-  // Regra 2: Na visão do professor ADICIONAR "Moderação com IA" APENAS PARA OS PROFESSORES
-  const canAccessModeracaoIA = role === "PROFESSOR";
-
-  const menuItems = [
-    ...baseMenuItems,
+  const mainMenuItems = [
+    { id: "feed", label: "Início (Feed)", icon: Home },
+    { id: "comunidades", label: "Hub de Comunidades", icon: Users },
     ...(canAccessDuvidas
       ? [{ id: "duvidas", label: "Tirar-Dúvidas", icon: HelpCircle }]
-      : []),
-    ...(canAccessModeracaoIA
-      ? [
-          {
-            id: "moderacao",
-            label: "Moderação com IA",
-            icon: Sparkles,
-            badge: "IA",
-          },
-        ]
       : []),
     { id: "perfil", label: "Perfil", icon: User },
   ];
 
+  // Itens do módulo Acadêmico para Aluno
+  const alunoAcademicoItems = [
+    { id: "agenda", label: "Agenda", icon: NotebookText },
+    { id: "comunicados", label: "Comunicados", icon: Megaphone },
+    { id: "calendario", label: "Calendário", icon: Calendar },
+    { id: "notas", label: "Notas", icon: ClipboardList },
+    { id: "horarios", label: "Horários", icon: Clock },
+  ];
+
+  // Itens do módulo Acadêmico para Professor
+  const professorAcademicoItems = [
+    { id: "turmas", label: "Turmas", icon: BookOpen },
+    { id: "lancamento-notas", label: "Lançamento de Notas", icon: FileCheck },
+    { id: "diario-classe", label: "Diário de Classe", icon: NotebookPen },
+    { id: "horarios", label: "Horários", icon: Clock },
+  ];
+
+  const academicoItems =
+    role === "PROFESSOR"
+      ? professorAcademicoItems
+      : role === "ALUNO"
+      ? alunoAcademicoItems
+      : [];
+
+  // Itens do módulo Sistema & Conta (Aluno e Professor)
+  const sistemaItems = [
+    { id: "ocorrencia", label: "Ocorrência", icon: AlertCircle },
+    { id: "configuracoes", label: "Configurações", icon: Settings },
+    { id: "sair", label: "Sair", icon: LogOut },
+  ];
+
   return (
-    <aside className="w-60 shrink-0 hidden md:block space-y-4">
-      {/* Navegação Principal */}
-      <nav className="space-y-1.5">
-        {menuItems.map((item) => {
+    <aside className="w-60 shrink-0 hidden md:flex flex-col gap-4">
+      {/* Card 1 - Navegação Principal */}
+      <nav className="bg-white p-3 rounded-2xl border border-slate-200/80 shadow-sm space-y-1">
+        {mainMenuItems.map((item) => {
           const Icon = item.icon;
           const isActive = activeTab === item.id;
-          const badge = "badge" in item ? item.badge : undefined;
 
           return (
             <button
               key={item.id}
+<<<<<<< HEAD
               onClick={() => onTabChange(item.id)}
               className={`w-full flex items-center justify-between px-4 py-3 rounded-xl text-xs font-semibold transition-all select-none ${
+=======
+              type="button"
+              onClick={() => setActiveTab(item.id)}
+              className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-semibold text-sm transition-all select-none whitespace-nowrap ${
+>>>>>>> develop
                 isActive
-                  ? "bg-brand-soft text-brand-dark border border-brand/30 shadow-card"
-                  : "text-content-secondary hover:bg-surface-subtle hover:text-content-primary"
+                  ? "bg-brand-soft text-brand border border-brand/20"
+                  : "text-slate-600 hover:bg-slate-50 hover:text-slate-900 border border-transparent"
               }`}
             >
-              <div className="flex items-center gap-3">
-                <Icon
-                  className={`w-4 h-4 ${
-                    isActive
-                      ? "text-brand stroke-[2.2]"
-                      : "text-content-secondary stroke-[1.8]"
-                  }`}
-                />
-                <span>{item.label}</span>
-              </div>
-
-              {badge && (
-                <span className="text-[10px] font-bold bg-brand text-white px-1.5 py-0.2 rounded-md">
-                  {badge}
-                </span>
-              )}
+              <Icon
+                className={`w-5 h-5 shrink-0 ${
+                  isActive
+                    ? "text-brand stroke-[2.2]"
+                    : "text-slate-500 stroke-[1.8]"
+                }`}
+              />
+              <span>{item.label}</span>
             </button>
           );
         })}
       </nav>
 
-      {/* Card Exclusivo Informativo: "Moderação com IA" (Apenas para a Visão dos Professores) (Uma breve descrição do que se trata a moderação com IA) */}
-      {role === "PROFESSOR" && (
-        <div className="p-4 rounded-2xl bg-gradient-to-br from-brand-soft/40 via-surface-card to-surface-card border border-brand/30 shadow-card space-y-3">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <div className="w-7 h-7 rounded-lg bg-brand text-white flex items-center justify-center shadow-xs">
-                <Sparkles className="w-3.5 h-3.5" />
-              </div>
-              <div>
-                <h4 className="text-xs font-bold text-content-primary">
-                  Moderação com IA
-                </h4>
-                <span className="text-[10px] text-content-secondary">
-                  Painel do Docente
-                </span>
-              </div>
+      {/* Card 2 - Dropdown Acadêmico (Visão de ALUNO e PROFESSOR) */}
+      {(role === "ALUNO" || role === "PROFESSOR") && (
+        <div className="bg-white p-3 rounded-2xl border border-slate-200/80 shadow-sm">
+          <button
+            type="button"
+            onClick={() => setIsAcademicoOpen(!isAcademicoOpen)}
+            className="w-full font-bold text-slate-700 flex items-center justify-between px-2 py-1.5 transition-colors select-none"
+          >
+            <span className="text-sm">Acadêmico</span>
+            <ChevronDown
+              className={`w-4 h-4 text-slate-500 transition-transform duration-200 ${
+                isAcademicoOpen ? "rotate-180" : ""
+              }`}
+            />
+          </button>
+
+          {isAcademicoOpen && (
+            <div className="mt-1 space-y-1">
+              {academicoItems.map((item) => {
+                const Icon = item.icon;
+                const isActive = activeTab === item.id;
+
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setActiveTab(item.id)}
+                    className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-semibold text-sm transition-all select-none whitespace-nowrap ${
+                      isActive
+                        ? "bg-brand-soft text-brand border border-brand/20"
+                        : "text-slate-600 hover:bg-slate-50 hover:text-slate-900 border border-transparent"
+                    }`}
+                  >
+                    <Icon
+                      className={`w-5 h-5 shrink-0 ${
+                        isActive
+                          ? "text-brand stroke-[2.2]"
+                          : "text-slate-500 stroke-[1.8]"
+                      }`}
+                    />
+                    <span>{item.label}</span>
+                  </button>
+                );
+              })}
             </div>
-            <span className="w-2 h-2 rounded-full bg-brand animate-pulse" />
-          </div>
+          )}
+        </div>
+      )}
 
-          <p className="text-[11px] text-content-secondary leading-relaxed">
-            A IA do CEPI monitora postagens e comentários em tempo real, alertando sobre dúvidas prioritárias e conformidade.
-          </p>
+      {/* Card 3 - Sistema & Conta (Fluido - ALUNO e PROFESSOR) */}
+      {(role === "ALUNO" || role === "PROFESSOR") && (
+        <div className="bg-white p-3 rounded-2xl border border-slate-200/80 shadow-sm space-y-1">
+          {sistemaItems.map((item) => {
+            const Icon = item.icon;
+            const isLogout = item.id === "sair";
+            const isActive = activeTab === item.id;
 
-          <div className="pt-2 border-t border-surface-border flex items-center justify-between text-[11px] font-semibold text-brand-dark">
-            <span>Status da Rede</span>
-            <span className="text-brand-dark bg-brand-soft border border-brand/20 px-2 py-0.5 rounded-full text-[10px]">
-              100% Conforme
-            </span>
-          </div>
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setActiveTab(item.id)}
+                className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-semibold text-sm transition-all select-none whitespace-nowrap ${
+                  isLogout
+                    ? "text-red-600 hover:bg-red-50 hover:text-red-700 border border-transparent"
+                    : isActive
+                    ? "bg-brand-soft text-brand border border-brand/20"
+                    : "text-slate-600 hover:bg-slate-50 hover:text-slate-900 border border-transparent"
+                }`}
+              >
+                <Icon
+                  className={`w-5 h-5 shrink-0 ${
+                    isLogout
+                      ? "text-red-600 stroke-2"
+                      : isActive
+                      ? "text-brand stroke-[2.2]"
+                      : "text-slate-500 stroke-[1.8]"
+                  }`}
+                />
+                <span>{item.label}</span>
+              </button>
+            );
+          })}
         </div>
       )}
     </aside>
