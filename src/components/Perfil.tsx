@@ -1,69 +1,117 @@
 "use client";
 
 import React from "react";
-import { Star, Check, MessageSquare, Users } from "lucide-react";
+import { Star, Check, MessageSquare, Users, Zap, Handshake, Trophy, Flame } from "lucide-react";
 
 export function Perfil() {
+  const conquistas = [
+    {
+      id: 1,
+      titulo: "Mestre em Matemática",
+      subtitulo: "5+ respostas aceitas",
+      icone: Check,
+      estilo: "bg-emerald-50 border-emerald-200 text-emerald-700",
+      corIcone: "text-emerald-600",
+    },
+    {
+      id: 2,
+      titulo: "Primeira Resposta",
+      subtitulo: "Engajamento inicial",
+      icone: Zap,
+      estilo: "bg-amber-50 border-amber-200 text-amber-700",
+      corIcone: "text-amber-500",
+    },
+    {
+      id: 3,
+      titulo: "Colega Solidário",
+      subtitulo: "Ajudou na semana de provas",
+      icone: Handshake,
+      estilo: "bg-blue-50 border-blue-200 text-blue-700",
+      corIcone: "text-blue-600",
+    },
+    {
+      id: 4,
+      titulo: "Top Colaborador",
+      subtitulo: "10+ votos positivos",
+      icone: Trophy,
+      estilo: "bg-purple-50 border-purple-200 text-purple-700",
+      corIcone: "text-purple-600",
+    },
+    {
+      id: 5,
+      titulo: "Sequência de 7 dias",
+      subtitulo: "7 dias consecutivos",
+      icone: Flame,
+      estilo: "bg-orange-50 border-orange-200 text-orange-700",
+      corIcone: "text-orange-500",
+    },
+  ];
   return (
     <div className="flex-1 space-y-6 max-w-2xl mx-auto w-full">   
     {/* CARD DO CABEÇALHO */}
-      <div className="bg-surface-card rounded-2xl shadow-card border border-surface-border overflow-hidden"></div>
+      <div className="bg-surface-card rounded-2xl shadow-card border border-surface-border overflow-hidden">
       {/* Usei h-32 para dar altura e um bg-gradient para ficar mais bonito que um verde chapado */}
         <div className="h-32 bg-gradient-to-r from-brand to-brand-hover relative">
         {/* No futuro vou colocar os círculos de fundo aqui */}
         </div>
           {/*Área de Informações (Abaixo da capa)*/}
-          <div className="px-6 pb-6"></div>
+          <div className="px-6 pb-6">
             {/* Container Flex para alinhar o Avatar e os Textos lado a lado */}
-            <div className="flex items-end gap-4 -mt-12 relative z-10"></div>
+            <div className="flex items-end gap-4 -mt-11 relative z-10">
               {/* Avatar com Margem Negativa (-mt-12 puxa ele para cima da capa verde) */}
               <div className="w-24 h-24 rounded-full bg-brand text-white font-bold text-3xl flex items-center justify-center border-4 border-surface-card shadow-sm shrink-0">
               PM
               </div>
-                {/* Textos (Nome e Série) que ficarão ao lado do Avatar */}
-                <div className="flex-1 pb-2">
-                <h1 className="text-xl font-bold text-content-primary">
-                Pedro Marques
-                </h1>
-                <p className="text-xs text-content-secondary font-medium mt-0.5">
-                2º Ano B — Ensino Médio
-                </p>
+            {/* Textos (Nome e Série) que ficarão ao lado do Avatar */}
+            <div className="flex-1 pb-2">
+            <h1 className="text-xl font-bold text-white mb-2">
+              Pedro Marques
+            </h1>
+            <p className="text-xs text-content-secondary font-medium mt-0.5">
+              2º Ano B — Ensino Médio
+            </p>
+            <span className="inline-block mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-600">
+              Online
+            </span>
+            </div>
+            {/* Botão de Editar Perfil (Alinhado à direita) */}
+            <div className="pb-2">
+            <button type="button" className="px-4 py-1.5 border border-surface-border rounded-lg text-xs font-semibold text-content-secondary hover:bg-surface-subtle hover:text-content-primary transition-colors">
+              Editar Perfil
+            </button>
+            </div> {/* Fim do botão Editar Perfil */}
+            </div> {/* Fim do Container Flex */}
+            </div> {/* Fim da Área de Informações */}
+            </div>  {/*Fim dessa parte de card do perfil*/}                
+            {/* CARD DE NÍVEL E XP */}
+            <div className="bg-surface-card rounded-2xl shadow-card border border-surface-border p-5 space-y-4">
+              {/* Informações do Nível */}
+              <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+              {/* Ícone de Estrela */}
+              <Star className="w-7 h-7 fill-yellow-400 text-yellow-400 drop-shadow-sm" />
+              <div>
+              {/* Textos */}
+              <h3 className="text-sm font-bold text-content-primary">
+                Nível 4 — Colaborador Acadêmico
+              </h3>
+              <p className="text-[11px] text-content-secondary mt-0.5">
+                720 / 1000 XP para o próximo nível
+              </p>
+              </div>
+              </div>
+                {/* Badge "Nv. 4" (Selo verde à direita) */}
+                <span className="bg-brand text-white text-xs font-bold px-3 py-1 rounded-full shadow-sm">
+                  Nv. 4
+                </span>
                 </div>
-                  {/* Botão de Editar Perfil (Alinhado à direita) */}
-                  <div className="pb-2">
-                  <button type="button" className="px-4 py-1.5 border border-surface-border rounded-lg text-xs font-semibold text-content-secondary hover:bg-surface-subtle hover:text-content-primary transition-colors">
-                  Editar Perfil
-                  </button>
-                  </div>  {/*Fim dessa parte de card do perfil*/}                
-                    {/* CARD DE NÍVEL E XP */}
-                    <div className="bg-surface-card rounded-2xl shadow-card border border-surface-border p-5 space-y-4">
-                      {/* Informações do Nível */}
-                      <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-3">
-                        {/* Ícone de Estrela */}
-                        <Star className="w-7 h-7 fill-yellow-400 text-yellow-400 drop-shadow-sm" />
-                        <div>
-                          {/* Textos */}
-                          <h3 className="text-sm font-bold text-content-primary">
-                          Nível 4 — Colaborador Acadêmico
-                          </h3>
-                          <p className="text-[11px] text-content-secondary mt-0.5">
-                          720 / 1000 XP para o próximo nível
-                          </p>
-                          </div>
-                          </div>
-                            {/* Badge "Nv. 4" (Selo verde à direita) */}
-                            <span className="bg-brand text-white text-xs font-bold px-3 py-1 rounded-full shadow-sm">
-                            Nv. 4
-                            </span>
-                            </div>
-                              {/* Barra de Progresso */}
-                              <div className="h-2.5 w-full bg-surface-subtle rounded-full overflow-hidden border border-surface-border/50">
-                              <div 
-                              className="h-full bg-brand rounded-full transition-all duration-500" 
-                              style={{ width: "72%" }}
-                              ></div>
-                              </div>    
+                {/* Barra de Progresso */}
+                <div className="h-2.5 w-full bg-surface-subtle rounded-full overflow-hidden border border-surface-border/50">
+                <div 
+                className="h-full bg-brand rounded-full transition-all duration-500" 
+                style={{ width: "72%" }}
+                ></div>
+                </div>    
 </div> {/* Fim do Card de Nível */}
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">       
@@ -101,6 +149,29 @@ export function Perfil() {
         </div>
 
 </div> {/* Fim do Grid de Estatísticas */}
+{/* CONQUISTAS E BADGES */}
+      <div className="space-y-3">
+      <h3 className="text-sm font-bold text-content-primary">
+        Conquistas e Badges
+      </h3>
+
+      <div className="flex flex-wrap gap-2.5">
+        {conquistas.map((badge) => {
+        const Icone = badge.icone;
+      return (
+              <div
+                key={badge.id}
+                className={`flex items-center gap-2.5 px-3.5 py-2 rounded-xl border ${badge.estilo}`}>
+                <Icone className={`w-4 h-4 shrink-0 ${badge.corIcone}`}/>
+                <div>
+                  <p className="text-xs font-bold leading-tight">{badge.titulo}</p>
+                  <p className="text-[10px] opacity-80 leading-tight mt-0.5">{badge.subtitulo}</p>
+                </div>
+              </div>
+          );
+          })}
+        </div>
+</div> {/* FIM DA CONQUISTAS E BADGES */}
 </div> /* Fim da div principal */        
   );
 }
