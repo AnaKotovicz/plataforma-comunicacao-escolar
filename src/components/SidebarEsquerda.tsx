@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import {
   Home,
   Users,
@@ -22,7 +23,8 @@ import {
 import { useRole } from "@/context/RoleContext";
 
 export function SidebarEsquerda() {
-  const { role } = useRole();
+  const { role, logout } = useRole();
+  const router = useRouter();
   const [activeTab, setActiveTab] = useState("feed");
   const [isAcademicoOpen, setIsAcademicoOpen] = useState(true);
 
@@ -162,7 +164,14 @@ export function SidebarEsquerda() {
               <button
                 key={item.id}
                 type="button"
-                onClick={() => setActiveTab(item.id)}
+                onClick={() => {
+                  if (isLogout) {
+                    logout();
+                    router.push("/selecionar-perfil");
+                  } else {
+                    setActiveTab(item.id);
+                  }
+                }}
                 className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-semibold text-sm transition-all select-none whitespace-nowrap ${
                   isLogout
                     ? "text-red-600 hover:bg-red-50 hover:text-red-700 border border-transparent"

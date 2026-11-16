@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import { useRouter, usePathname } from "next/navigation";
 import {
   Search,
   Bell,
@@ -16,7 +17,6 @@ import {
   LogOut,
   CheckCheck,
 } from "lucide-react";
-import { RoleSwitcher } from "./RoleSwitcher";
 import { useRole } from "../context/RoleContext";
 
 interface NotificationItem {
@@ -56,7 +56,9 @@ const INITIAL_NOTIFICATIONS: NotificationItem[] = [
 ];
 
 export function TopNavbar() {
-  const { role } = useRole();
+  const router = useRouter();
+  const pathname = usePathname();
+  const { role, isAuthenticated, logout } = useRole();
 
   // Estados de controle
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -142,7 +144,14 @@ export function TopNavbar() {
       ? "Aluno"
       : role === "PROFESSOR"
       ? "Professor"
-      : "Responsável";
+      : role === "PAI"
+      ? "Responsável"
+      : "Visitante";
+
+  // Oculta a TopNavbar se o usuário não estiver autenticado ou estiver nas rotas de login/seleção
+  if (!isAuthenticated || pathname === "/selecionar-perfil" || pathname === "/login") {
+    return null;
+  }
 
   return (
     <header className="sticky top-0 z-50 w-full bg-surface-card/95 backdrop-blur-md border-b border-surface-border">
@@ -189,13 +198,6 @@ export function TopNavbar() {
                 </div>
               </div>
             </Link>
-          </div>
-
-          {/* ============================================================== */}
-          {/* CENTRO: Seletor de Perfis (Desktop / Tablet)                   */}
-          {/* ============================================================== */}
-          <div className="hidden md:flex flex-1 justify-center max-w-md mx-4">
-            <RoleSwitcher />
           </div>
 
           {/* ============================================================== */}
@@ -470,7 +472,12 @@ export function TopNavbar() {
 
                     <button
                       type="button"
-                      className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-semibold text-status-error hover:bg-red-50 rounded-lg transition-colors text-left"
+                      onClick={() => {
+                        setIsProfileOpen(false);
+                        logout();
+                        router.push("/selecionar-perfil");
+                      }}
+                      className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-semibold text-status-error hover:bg-red-50 rounded-lg transition-colors text-left cursor-pointer"
                     >
                       <LogOut className="w-4 h-4" />
                       <span>Sair da Conta</span>
@@ -515,22 +522,17 @@ export function TopNavbar() {
       {/* ================================================================ */}
       {isMobileMenuOpen && (
         <div className="md:hidden border-t border-surface-border bg-surface-card px-4 py-4 space-y-4 shadow-card">
-          <div>
-            <div className="text-[11px] font-bold uppercase tracking-wider text-content-disabled mb-2 px-1">
-              Perfil Ativo
-            </div>
-            <RoleSwitcher
-              variant="cards"
-              onRoleChange={() => setIsMobileMenuOpen(false)}
-            />
-          </div>
-
-          <div className="pt-2 border-t border-surface-border">
+          <div className="pt-2">
             <div className="flex items-center justify-between text-xs text-content-secondary px-1">
-              <span>Conectado como <strong>Pedro Marques</strong></span>
+              <span>Conectado como <strong>Pedro Marques</strong> ({roleDisplayLabel})</span>
               <button
                 type="button"
-                className="text-status-error font-semibold flex items-center gap-1 hover:underline"
+                onClick={() => {
+                  setIsMobileMenuOpen(false);
+                  logout();
+                  router.push("/selecionar-perfil");
+                }}
+                className="text-status-error font-semibold flex items-center gap-1 hover:underline cursor-pointer"
               >
                 <LogOut className="w-3.5 h-3.5" />
                 Sair
