@@ -19,28 +19,19 @@ import {
   Settings,
   LogOut,
 } from "lucide-react";
-<<<<<<< HEAD
 import { useRole } from "../context/RoleContext";
-=======
-import { useRole } from "@/context/RoleContext";
->>>>>>> develop
 
-// Criei a interface para receber os dados da página pq o usestate tava preso aq e a pagina n sabe oq foi clicado
+// Mantemos a sua interface para a página controlar qual aba está ativa
 interface SidebarEsquerdaI {
   activeTab: string;
   onTabChange: (tab: string) => void;
 }
 
-// Chama activeTab e onTabChange aqui
-export function SidebarEsquerda({activeTab, onTabChange}: SidebarEsquerdaI) {
+export function SidebarEsquerda({ activeTab, onTabChange }: SidebarEsquerdaI) {
   const { role } = useRole();
-<<<<<<< HEAD
-=======
-  const [activeTab, setActiveTab] = useState("feed");
+  // Mantemos APENAS o estado da sanfona "Acadêmico" da equipe
   const [isAcademicoOpen, setIsAcademicoOpen] = useState(true);
->>>>>>> develop
 
-  // Itens comuns da navegação principal
   const canAccessDuvidas = role !== "PAI";
 
   const mainMenuItems = [
@@ -52,7 +43,6 @@ export function SidebarEsquerda({activeTab, onTabChange}: SidebarEsquerdaI) {
     { id: "perfil", label: "Perfil", icon: User },
   ];
 
-  // Itens do módulo Acadêmico para Aluno
   const alunoAcademicoItems = [
     { id: "agenda", label: "Agenda", icon: NotebookText },
     { id: "comunicados", label: "Comunicados", icon: Megaphone },
@@ -61,7 +51,6 @@ export function SidebarEsquerda({activeTab, onTabChange}: SidebarEsquerdaI) {
     { id: "horarios", label: "Horários", icon: Clock },
   ];
 
-  // Itens do módulo Acadêmico para Professor
   const professorAcademicoItems = [
     { id: "turmas", label: "Turmas", icon: BookOpen },
     { id: "lancamento-notas", label: "Lançamento de Notas", icon: FileCheck },
@@ -76,7 +65,6 @@ export function SidebarEsquerda({activeTab, onTabChange}: SidebarEsquerdaI) {
       ? alunoAcademicoItems
       : [];
 
-  // Itens do módulo Sistema & Conta (Aluno e Professor)
   const sistemaItems = [
     { id: "ocorrencia", label: "Ocorrência", icon: AlertCircle },
     { id: "configuracoes", label: "Configurações", icon: Settings },
@@ -94,14 +82,9 @@ export function SidebarEsquerda({activeTab, onTabChange}: SidebarEsquerdaI) {
           return (
             <button
               key={item.id}
-<<<<<<< HEAD
-              onClick={() => onTabChange(item.id)}
-              className={`w-full flex items-center justify-between px-4 py-3 rounded-xl text-xs font-semibold transition-all select-none ${
-=======
               type="button"
-              onClick={() => setActiveTab(item.id)}
+              onClick={() => onTabChange(item.id)}
               className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-semibold text-sm transition-all select-none whitespace-nowrap ${
->>>>>>> develop
                 isActive
                   ? "bg-brand-soft text-brand border border-brand/20"
                   : "text-slate-600 hover:bg-slate-50 hover:text-slate-900 border border-transparent"
@@ -120,7 +103,7 @@ export function SidebarEsquerda({activeTab, onTabChange}: SidebarEsquerdaI) {
         })}
       </nav>
 
-      {/* Card 2 - Dropdown Acadêmico (Visão de ALUNO e PROFESSOR) */}
+      {/* Card 2 - Dropdown Acadêmico */}
       {(role === "ALUNO" || role === "PROFESSOR") && (
         <div className="bg-white p-3 rounded-2xl border border-slate-200/80 shadow-sm">
           <button
@@ -146,7 +129,7 @@ export function SidebarEsquerda({activeTab, onTabChange}: SidebarEsquerdaI) {
                   <button
                     key={item.id}
                     type="button"
-                    onClick={() => setActiveTab(item.id)}
+                    onClick={() => onTabChange(item.id)}
                     className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-semibold text-sm transition-all select-none whitespace-nowrap ${
                       isActive
                         ? "bg-brand-soft text-brand border border-brand/20"
@@ -169,7 +152,7 @@ export function SidebarEsquerda({activeTab, onTabChange}: SidebarEsquerdaI) {
         </div>
       )}
 
-      {/* Card 3 - Sistema & Conta (Fluido - ALUNO e PROFESSOR) */}
+      {/* Card 3 - Sistema & Conta */}
       {(role === "ALUNO" || role === "PROFESSOR") && (
         <div className="bg-white p-3 rounded-2xl border border-slate-200/80 shadow-sm space-y-1">
           {sistemaItems.map((item) => {
@@ -181,7 +164,7 @@ export function SidebarEsquerda({activeTab, onTabChange}: SidebarEsquerdaI) {
               <button
                 key={item.id}
                 type="button"
-                onClick={() => setActiveTab(item.id)}
+                onClick={() => onTabChange(item.id)}
                 className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-semibold text-sm transition-all select-none whitespace-nowrap ${
                   isLogout
                     ? "text-red-600 hover:bg-red-50 hover:text-red-700 border border-transparent"

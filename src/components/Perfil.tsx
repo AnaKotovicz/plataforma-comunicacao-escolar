@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Star } from "lucide-react";
+import { Star, Check, MessageSquare, Users } from "lucide-react";
 
 export function Perfil() {
   return (
@@ -34,8 +34,7 @@ export function Perfil() {
                   <button type="button" className="px-4 py-1.5 border border-surface-border rounded-lg text-xs font-semibold text-content-secondary hover:bg-surface-subtle hover:text-content-primary transition-colors">
                   Editar Perfil
                   </button>
-                  </div>  {/*Fim dessa parte de card do perfil*/}
-
+                  </div>  {/*Fim dessa parte de card do perfil*/}                
                     {/* CARD DE NÍVEL E XP */}
                     <div className="bg-surface-card rounded-2xl shadow-card border border-surface-border p-5 space-y-4">
                       {/* Informações do Nível */}
@@ -65,7 +64,43 @@ export function Perfil() {
                               style={{ width: "72%" }}
                               ></div>
                               </div>    
-      </div> {/* Fim do Card de Nível */}
-      </div> /* Fim da div principal */        
+</div> {/* Fim do Card de Nível */}
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">       
+        {/* Respostas Aceitas */}
+        <div className="bg-surface-card rounded-2xl shadow-card border border-surface-border p-4 flex flex-col items-center text-center">
+          <div className="w-10 h-10 rounded-full bg-emerald-500/10 text-emerald-600 flex items-center justify-center mb-2">
+            <Check className="w-5 h-5 stroke-[2.5]" />
+          </div>
+          <span className="text-2xl font-bold text-content-primary">12</span>
+          <span className="text-xs text-content-secondary font-medium mt-0.5">
+            Respostas Aceitas
+          </span>
+        </div>
+
+        {/* Dúvidas Resolvidas */}
+        <div className="bg-surface-card rounded-2xl shadow-card border border-surface-border p-4 flex flex-col items-center text-center">
+          <div className="w-10 h-10 rounded-full bg-blue-500/10 text-blue-600 flex items-center justify-center mb-2">
+            <MessageSquare className="w-5 h-5 stroke-[2.2]" />
+          </div>
+          <span className="text-2xl font-bold text-content-primary">18</span>
+          <span className="text-xs text-content-secondary font-medium mt-0.5">
+            Dúvidas Resolvidas
+          </span>
+        </div>
+
+        {/* Comunidades Ativas */}
+        <div className="bg-surface-card rounded-2xl shadow-card border border-surface-border p-4 flex flex-col items-center text-center">
+          <div className="w-10 h-10 rounded-full bg-purple-500/10 text-purple-600 flex items-center justify-center mb-2">
+            <Users className="w-5 h-5 stroke-[2.2]" />
+          </div>
+          <span className="text-2xl font-bold text-content-primary">5</span>
+          <span className="text-xs text-content-secondary font-medium mt-0.5">
+            Comunidades Ativas
+          </span>
+        </div>
+
+</div> {/* Fim do Grid de Estatísticas */}
+</div> /* Fim da div principal */        
   );
 }
