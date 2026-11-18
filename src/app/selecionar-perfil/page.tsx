@@ -79,7 +79,7 @@ export default function SelecionarPerfilPage() {
                 Cepi<span className="text-brand">dit</span>
               </span>
               <span className="text-xs text-slate-400 font-medium">•</span>
-              <span className="text-xs font-semibold text-slate-500">CEPI Espansão</span>
+              <span className="text-xs font-semibold text-slate-500">CEPI Expansão</span>
             </div>
           </div>
 
