@@ -58,10 +58,10 @@ const INITIAL_NOTIFICATIONS: NotificationItem[] = [
 export function TopNavbar() {
   const router = useRouter();
   const pathname = usePathname();
-  const { role, isAuthenticated, logout } = useRole();
+  const { role, isAuthenticated, logout, isMobileMenuOpen, toggleMobileMenu, closeMobileMenu } = useRole();
 
   // Estados de controle
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
   const [isMobileSearchOpen, setIsMobileSearchOpen] = useState(false);
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
@@ -69,6 +69,10 @@ export function TopNavbar() {
   const [searchQuery, setSearchQuery] = useState("");
 
   const [notifications, setNotifications] = useState<NotificationItem[]>(INITIAL_NOTIFICATIONS);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   // Referências para detecção de clique externo
   const searchInputRef = useRef<HTMLInputElement>(null);
@@ -85,7 +89,7 @@ export function TopNavbar() {
         setIsNotificationsOpen(false);
         setIsProfileOpen(false);
         setIsSearchFocused(false);
-        setIsMobileMenuOpen(false);
+        closeMobileMenu();
         setIsMobileSearchOpen(false);
       }
 
@@ -148,8 +152,8 @@ export function TopNavbar() {
       ? "Responsável"
       : "Visitante";
 
-  // Oculta a TopNavbar se o usuário não estiver autenticado ou estiver nas rotas de login/seleção
-  if (!isAuthenticated || pathname === "/selecionar-perfil" || pathname === "/login") {
+  // Oculta a TopNavbar antes da montagem no cliente, se o usuário não estiver autenticado ou estiver nas rotas de login/seleção
+  if (!isMounted || !isAuthenticated || pathname === "/selecionar-perfil" || pathname === "/login") {
     return null;
   }
 
@@ -165,7 +169,7 @@ export function TopNavbar() {
             {/* Botão Menu Hambúrguer (Mobile) */}
             <button
               type="button"
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              onClick={toggleMobileMenu}
               aria-label={isMobileMenuOpen ? "Fechar menu" : "Abrir menu"}
               aria-expanded={isMobileMenuOpen}
               className="md:hidden p-2 text-content-secondary hover:text-content-primary hover:bg-surface-subtle rounded-xl border border-surface-border transition-colors"
@@ -516,31 +520,6 @@ export function TopNavbar() {
           </div>
         )}
       </div>
-
-      {/* ================================================================ */}
-      {/* DRAWER MOBILE (Telas < MD)                                       */}
-      {/* ================================================================ */}
-      {isMobileMenuOpen && (
-        <div className="md:hidden border-t border-surface-border bg-surface-card px-4 py-4 space-y-4 shadow-card">
-          <div className="pt-2">
-            <div className="flex items-center justify-between text-xs text-content-secondary px-1">
-              <span>Conectado como <strong>Pedro Marques</strong> ({roleDisplayLabel})</span>
-              <button
-                type="button"
-                onClick={() => {
-                  setIsMobileMenuOpen(false);
-                  logout();
-                  router.push("/selecionar-perfil");
-                }}
-                className="text-status-error font-semibold flex items-center gap-1 hover:underline cursor-pointer"
-              >
-                <LogOut className="w-3.5 h-3.5" />
-                Sair
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </header>
   );
 }

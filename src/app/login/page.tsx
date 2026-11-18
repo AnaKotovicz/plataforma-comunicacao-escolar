@@ -250,7 +250,7 @@ function LoginForm() {
 
         {/* Rodapé */}
         <div className="text-center text-xs text-slate-400">
-          CEPI Social • Ambiente Seguro de Aprendizagem
+          CEPI Expansão • Ambiente Seguro de Aprendizagem
         </div>
 
       </div>

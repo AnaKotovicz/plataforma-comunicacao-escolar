@@ -1,9 +1,9 @@
 "use client";
 
-import { useRole } from "../context/RoleContext";
+import { useRole } from "@/context/RoleContext";
 import { Calendar, Users } from "lucide-react";
 
-export function SidebarDireita() {
+export function FeedWidgets() {
   const { role } = useRole();
 
   const dataByRole = {
