@@ -1,9 +1,9 @@
 "use client";
 
-import { useRole } from "../context/RoleContext";
+import { useRole } from "@/context/RoleContext";
 import { Calendar, Users } from "lucide-react";
 
-export function SidebarDireita() {
+export function FeedWidgets() {
   const { role } = useRole();
 
   const dataByRole = {
@@ -49,7 +49,7 @@ export function SidebarDireita() {
         "Secretaria & Atendimento",
       ],
     },
-  }[role];
+  }[role || "ALUNO"];
 
   return (
     <aside className="w-72 shrink-0 hidden lg:block space-y-6">

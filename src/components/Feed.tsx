@@ -51,7 +51,7 @@ export function Feed() {
       allowedTipos: ["Post", "Dúvida"] as const,
       badge: "Família / Responsável",
     },
-  }[role];
+  }[role || "ALUNO"];
 
   const RoleIcon = roleConfig.icone;
 

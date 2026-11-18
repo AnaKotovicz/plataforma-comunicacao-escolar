@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import { useRouter, usePathname } from "next/navigation";
 import {
   Search,
   Bell,
@@ -16,7 +17,6 @@ import {
   LogOut,
   CheckCheck,
 } from "lucide-react";
-import { RoleSwitcher } from "./RoleSwitcher";
 import { useRole } from "../context/RoleContext";
 
 interface NotificationItem {
@@ -56,10 +56,12 @@ const INITIAL_NOTIFICATIONS: NotificationItem[] = [
 ];
 
 export function TopNavbar() {
-  const { role } = useRole();
+  const router = useRouter();
+  const pathname = usePathname();
+  const { role, isAuthenticated, logout, isMobileMenuOpen, toggleMobileMenu, closeMobileMenu } = useRole();
 
   // Estados de controle
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
   const [isMobileSearchOpen, setIsMobileSearchOpen] = useState(false);
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
@@ -67,6 +69,10 @@ export function TopNavbar() {
   const [searchQuery, setSearchQuery] = useState("");
 
   const [notifications, setNotifications] = useState<NotificationItem[]>(INITIAL_NOTIFICATIONS);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   // Referências para detecção de clique externo
   const searchInputRef = useRef<HTMLInputElement>(null);
@@ -83,7 +89,7 @@ export function TopNavbar() {
         setIsNotificationsOpen(false);
         setIsProfileOpen(false);
         setIsSearchFocused(false);
-        setIsMobileMenuOpen(false);
+        closeMobileMenu();
         setIsMobileSearchOpen(false);
       }
 
@@ -142,7 +148,14 @@ export function TopNavbar() {
       ? "Aluno"
       : role === "PROFESSOR"
       ? "Professor"
-      : "Responsável";
+      : role === "PAI"
+      ? "Responsável"
+      : "Visitante";
+
+  // Oculta a TopNavbar antes da montagem no cliente, se o usuário não estiver autenticado ou estiver nas rotas de login/seleção
+  if (!isMounted || !isAuthenticated || pathname === "/selecionar-perfil" || pathname === "/login") {
+    return null;
+  }
 
   return (
     <header className="sticky top-0 z-50 w-full bg-surface-card/95 backdrop-blur-md border-b border-surface-border">
@@ -156,7 +169,7 @@ export function TopNavbar() {
             {/* Botão Menu Hambúrguer (Mobile) */}
             <button
               type="button"
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              onClick={toggleMobileMenu}
               aria-label={isMobileMenuOpen ? "Fechar menu" : "Abrir menu"}
               aria-expanded={isMobileMenuOpen}
               className="md:hidden p-2 text-content-secondary hover:text-content-primary hover:bg-surface-subtle rounded-xl border border-surface-border transition-colors"
@@ -189,13 +202,6 @@ export function TopNavbar() {
                 </div>
               </div>
             </Link>
-          </div>
-
-          {/* ============================================================== */}
-          {/* CENTRO: Seletor de Perfis (Desktop / Tablet)                   */}
-          {/* ============================================================== */}
-          <div className="hidden md:flex flex-1 justify-center max-w-md mx-4">
-            <RoleSwitcher />
           </div>
 
           {/* ============================================================== */}
@@ -470,7 +476,12 @@ export function TopNavbar() {
 
                     <button
                       type="button"
-                      className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-semibold text-status-error hover:bg-red-50 rounded-lg transition-colors text-left"
+                      onClick={() => {
+                        setIsProfileOpen(false);
+                        logout();
+                        router.push("/selecionar-perfil");
+                      }}
+                      className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-semibold text-status-error hover:bg-red-50 rounded-lg transition-colors text-left cursor-pointer"
                     >
                       <LogOut className="w-4 h-4" />
                       <span>Sair da Conta</span>
@@ -509,36 +520,6 @@ export function TopNavbar() {
           </div>
         )}
       </div>
-
-      {/* ================================================================ */}
-      {/* DRAWER MOBILE (Telas < MD)                                       */}
-      {/* ================================================================ */}
-      {isMobileMenuOpen && (
-        <div className="md:hidden border-t border-surface-border bg-surface-card px-4 py-4 space-y-4 shadow-card">
-          <div>
-            <div className="text-[11px] font-bold uppercase tracking-wider text-content-disabled mb-2 px-1">
-              Perfil Ativo
-            </div>
-            <RoleSwitcher
-              variant="cards"
-              onRoleChange={() => setIsMobileMenuOpen(false)}
-            />
-          </div>
-
-          <div className="pt-2 border-t border-surface-border">
-            <div className="flex items-center justify-between text-xs text-content-secondary px-1">
-              <span>Conectado como <strong>Pedro Marques</strong></span>
-              <button
-                type="button"
-                className="text-status-error font-semibold flex items-center gap-1 hover:underline"
-              >
-                <LogOut className="w-3.5 h-3.5" />
-                Sair
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </header>
   );
 }
