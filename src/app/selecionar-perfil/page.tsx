@@ -79,7 +79,7 @@ export default function SelecionarPerfilPage() {
                 Cepi<span className="text-brand">dit</span>
               </span>
               <span className="text-xs text-slate-400 font-medium">•</span>
-              <span className="text-xs font-semibold text-slate-500">CEPI Social</span>
+              <span className="text-xs font-semibold text-slate-500">CEPI Espansão</span>
             </div>
           </div>
 
@@ -150,7 +150,7 @@ export default function SelecionarPerfilPage() {
         {/* Rodapé Informativo */}
         <div className="text-center text-xs text-slate-400 pt-4 flex items-center justify-center gap-2">
           <Sparkles className="w-3.5 h-3.5 text-brand" />
-          <span>Plataforma integrada de aprendizado CEPI Social • 2026</span>
+          <span>Plataforma integrada de aprendizado CEPI Expansão • 2026</span>
         </div>
 
       </div>

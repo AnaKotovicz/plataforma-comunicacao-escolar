@@ -8,9 +8,12 @@ export type UserRole = Role;
 interface RoleContextType {
   role: Role | null;
   isAuthenticated: boolean;
+  isMobileMenuOpen: boolean;
   login: (role: Role) => void;
   logout: () => void;
   setRole: (role: Role | null) => void;
+  toggleMobileMenu: () => void;
+  closeMobileMenu: () => void;
 }
 
 const RoleContext = createContext<RoleContextType | undefined>(undefined);
@@ -41,6 +44,16 @@ export function RoleProvider({ children }: { children: React.ReactNode }) {
     return false;
   });
 
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
+
+  const toggleMobileMenu = () => {
+    setIsMobileMenuOpen((prev) => !prev);
+  };
+
+  const closeMobileMenu = () => {
+    setIsMobileMenuOpen(false);
+  };
+
   const login = (selectedRole: Role) => {
     setRoleState(selectedRole);
     setIsAuthenticated(true);
@@ -55,6 +68,7 @@ export function RoleProvider({ children }: { children: React.ReactNode }) {
   const logout = () => {
     setRoleState(null);
     setIsAuthenticated(false);
+    setIsMobileMenuOpen(false);
     try {
       sessionStorage.removeItem("riseup_role");
       sessionStorage.removeItem("riseup_auth");
@@ -76,9 +90,12 @@ export function RoleProvider({ children }: { children: React.ReactNode }) {
       value={{
         role,
         isAuthenticated,
+        isMobileMenuOpen,
         login,
         logout,
         setRole,
+        toggleMobileMenu,
+        closeMobileMenu,
       }}
     >
       {children}
