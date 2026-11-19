@@ -433,7 +433,7 @@ export function TopNavbar() {
                   {/* Links do Menu */}
                   <div className="space-y-0.5">
                     <Link
-                      href="#perfil"
+                      href="/perfil"
                       onClick={() => setIsProfileOpen(false)}
                       className="flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-content-primary hover:bg-surface-subtle rounded-lg transition-colors"
                     >
