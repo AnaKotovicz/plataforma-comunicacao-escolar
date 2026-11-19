@@ -2,79 +2,24 @@
 
 import React, { useState, useEffect } from "react";
 import { useRole } from "../context/RoleContext";
-import { Star, Check, MessageSquare, Users, Zap, Handshake, Trophy, Flame, X } from "lucide-react";
+import { Star, Check, MessageSquare, Users, Zap, Handshake, Trophy, Flame, X, Construction } from "lucide-react";
 
 export function Perfil() {
   const { role } = useRole();
   const tipoUsuario = role || "ALUNO"; // Fallback caso acesse direto sem logar
-  const dadosPorRole = {
-    ALUNO: {
-      iniciais: "PM",
-      nome: "Pedro Marques",
-      subtitulo: "2º Ano B — Ensino Médio",
-      mostrarXp: true,
-      nivelTitulo: "Nível 4 — Colaborador Acadêmico",
-      nivelTexto: "720 / 1000 XP para o próximo nível",
-      nivelBadge: "Nv. 4",
-      progresso: "72%",
-      stats: [
-        { valor: "12", label: "Respostas Aceitas" },
-        { valor: "18", label: "Dúvidas Resolvidas" },
-        { valor: "5", label: "Comunidades Ativas" },
-      ],
-      abaPrincipal: "Minhas Comunidades",
-      grupos: [
-        { id: 1, nome: "Física 2º B", membros: 32, tipo: "Turma", cor: "bg-blue-50/70 border-blue-200/80" },
-        { id: 2, nome: "Matemática 2º B", membros: 32, tipo: "Turma", cor: "bg-emerald-50/70 border-emerald-200/80" },
-        { id: 3, nome: "Clube de Xadrez", membros: 23, tipo: "Temática", cor: "bg-purple-50/70 border-purple-200/80" },
-        { id: 4, nome: "Grêmio Estudantil", membros: 48, tipo: "Temática", cor: "bg-orange-50/70 border-orange-200/80" },
-      ],
-    },
-    PROFESSOR: {
-      iniciais: "PR",
-      nome: "Professor",
-      subtitulo: "Docente — Ensino Médio",
-      mostrarXp: true,
-      nivelTitulo: "Nível 8 — Mentor Acadêmico",
-      nivelTexto: "2450 / 3000 XP para o próximo nível",
-      nivelBadge: "Nv. 8",
-      progresso: "82%",
-      stats: [
-        { valor: "47", label: "Dúvidas Respondidas" },
-        { valor: "6", label: "Turmas Ativas" },
-        { valor: "19", label: "Materiais Postados" },
-      ],
-      abaPrincipal: "Minhas Turmas",
-      grupos: [
-        { id: 1, nome: "Matemática — 2º Ano A", membros: 35, tipo: "Turma", cor: "bg-emerald-50/70 border-emerald-200/80" },
-        { id: 2, nome: "Matemática — 2º Ano B", membros: 32, tipo: "Turma", cor: "bg-blue-50/70 border-blue-200/80" },
-        { id: 3, nome: "Física — 3º Ano A", membros: 30, tipo: "Turma", cor: "bg-purple-50/70 border-purple-200/80" },
-        { id: 4, nome: "Coordenação Exatas", membros: 8, tipo: "Docentes", cor: "bg-orange-50/70 border-orange-200/80" },
-      ],
-    },
-    PAI: {
-      iniciais: "RS",
-      nome: "Responsável",
-      subtitulo: "Acompanhamento — 2º Ano B",
-      mostrarXp: false,
-      nivelTitulo: "",
-      nivelTexto: "",
-      nivelBadge: "",
-      progresso: "0%",
-      stats: [
-        { valor: "14", label: "Comunicados Lidos" },
-        { valor: "3", label: "Reuniões Confirmadas" },
-        { valor: "2", label: "Turmas Acompanhadas" },
-      ],
-      abaPrincipal: "Turmas Acompanhadas",
-      grupos: [
-        { id: 1, nome: "2º Ano B — Ensino Médio", membros: 32, tipo: "Turma Oficial", cor: "bg-emerald-50/70 border-emerald-200/80" },
-        { id: 2, nome: "Comunicados da Direção", membros: 180, tipo: "Institucional", cor: "bg-blue-50/70 border-blue-200/80" },
-],},};
-
-  const perfil = dadosPorRole[tipoUsuario];
+  const perfil = {
+    iniciais: "PM",
+    nome: "Pedro Marques",
+    subtitulo: "2º Ano B — Ensino Médio",
+    abaPrincipal: "Minhas Comunidades",
+    grupos: [
+      { id: 1, nome: "Física 2º B", membros: 32, tipo: "Turma", cor: "bg-blue-50/70 border-blue-200/80" },
+      { id: 2, nome: "Matemática 2º B", membros: 32, tipo: "Turma", cor: "bg-emerald-50/70 border-emerald-200/80" },
+      { id: 3, nome: "Clube de Xadrez", membros: 23, tipo: "Temática", cor: "bg-purple-50/70 border-purple-200/80" },
+      { id: 4, nome: "Grêmio Estudantil", membros: 48, tipo: "Temática", cor: "bg-orange-50/70 border-orange-200/80" },
+    ],
+  };
   const [abaPerfil, setAbaPerfil] = useState("comunidades");
-
   // Estados do Modal e dos dados editáveis
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [nomeEditado, setNomeEditado] = useState(perfil.nome);
@@ -211,6 +156,34 @@ export function Perfil() {
       aceita: true,
     },
   ];
+
+  // Tela provisória para Professor e Responsável enquanto o layout não é definido
+  if (tipoUsuario !== "ALUNO") {
+    const tituloRole =
+      tipoUsuario === "PROFESSOR" ? "Perfil do Professor" : "Perfil do Responsável";
+
+    return (
+      <div className="flex-1 max-w-2xl mx-auto w-full">
+        <div className="bg-surface-card rounded-2xl shadow-card border border-surface-border p-10 flex flex-col items-center text-center space-y-3">
+          <div className="w-14 h-14 rounded-full bg-amber-500/15 text-amber-600 flex items-center justify-center mb-1">
+            <Construction className="w-7 h-7" />
+          </div>
+
+          <h2 className="text-lg font-bold text-content-primary">
+            {tituloRole} em construção
+          </h2>
+
+          <p className="text-xs text-content-secondary max-w-md leading-relaxed">
+            Estamos preparando uma área exclusiva com informações e funcionalidades personalizadas para este perfil. Em breve estará disponível!
+          </p>
+
+          <span className="inline-block px-3 py-1 rounded-full text-[11px] font-semibold bg-surface-subtle border border-surface-border text-content-secondary">
+            Em desenvolvimento • Cepidit
+          </span>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="flex-1 space-y-6 max-w-2xl mx-auto w-full">   
