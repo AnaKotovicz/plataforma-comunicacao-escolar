@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { useRole } from "../context/RoleContext";
 import { Star, Check, MessageSquare, Users, Zap, Handshake, Trophy, Flame } from "lucide-react";
 
@@ -71,6 +71,10 @@ export function Perfil() {
         { id: 1, nome: "2º Ano B — Ensino Médio", membros: 32, tipo: "Turma Oficial", cor: "bg-emerald-50/70 border-emerald-200/80" },
         { id: 2, nome: "Comunicados da Direção", membros: 180, tipo: "Institucional", cor: "bg-blue-50/70 border-blue-200/80" },
 ],},};
+
+  const perfil = dadosPorRole[tipoUsuario];
+  const [abaPerfil, setAbaPerfil] = useState("comunidades");
+
   const conquistas = [
     {
       id: 1,
@@ -239,6 +243,79 @@ export function Perfil() {
           })}
         </div>
 </div> {/* FIM DA CONQUISTAS E BADGES */}
+
+      {/* ETAPA 6: ABAS E MINHAS COMUNIDADES        */}
+      <div className="space-y-4 pt-2">
+        {/* Navegação das Abas */}
+        <div className="flex items-center gap-6 border-b border-surface-border">
+          <button
+            type="button"
+            onClick={() => setAbaPerfil("duvidas")}
+            className={`pb-2.5 text-xs font-bold transition-colors border-b-2 -mb-px ${
+              abaPerfil === "duvidas"
+                ? "border-brand text-brand"
+                : "border-transparent text-content-secondary hover:text-content-primary"
+            }`}>
+          Minhas Dúvidas
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setAbaPerfil("contribuicoes")}
+            className={`pb-2.5 text-xs font-bold transition-colors border-b-2 -mb-px ${
+              abaPerfil === "contribuicoes"
+                ? "border-brand text-brand"
+                : "border-transparent text-content-secondary hover:text-content-primary"
+            }`}
+          >
+            Minhas Contribuições
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setAbaPerfil("comunidades")}
+            className={`pb-2.5 text-xs font-bold transition-colors border-b-2 -mb-px ${
+              abaPerfil === "comunidades"
+                ? "border-brand text-brand"
+                : "border-transparent text-content-secondary hover:text-content-primary"
+            }`}
+          >
+            {perfil.abaPrincipal}
+          </button>
+        </div>
+
+        {/* Cards das Comunidades */}
+        {abaPerfil === "comunidades" && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            {perfil.grupos.map((grupo) => (
+              <div
+                key={grupo.id}
+                className={`p-4 rounded-2xl border ${grupo.cor} space-y-2.5 hover:shadow-sm transition-all`}
+              >
+                <div>
+                  <h4 className="text-sm font-bold text-content-primary">
+                    {grupo.nome}
+                  </h4>
+                  <p className="text-xs text-content-secondary mt-0.5">
+                    {grupo.membros} membros
+                  </p>
+                </div>
+
+                <span className="inline-block px-2.5 py-0.5 bg-white/80 border border-slate-200 rounded-md text-[11px] font-medium text-content-secondary">
+                  {grupo.tipo}
+                </span>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Placeholder das outras abas */}
+        {abaPerfil !== "comunidades" && (
+          <div className="bg-surface-card rounded-2xl border border-surface-border p-8 text-center text-xs text-content-secondary">
+            Nenhuma atividade registrada nesta aba ainda.
+          </div>
+        )}
+</div> {/*Fim do Grid*/}
 </div> /* Fim da div principal */        
   );
 }
