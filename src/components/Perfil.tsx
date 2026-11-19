@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useRole } from "../context/RoleContext";
-import { Star, Check, MessageSquare, Users, Zap, Handshake, Trophy, Flame } from "lucide-react";
+import { Star, Check, MessageSquare, Users, Zap, Handshake, Trophy, Flame, X } from "lucide-react";
 
 export function Perfil() {
   const { role } = useRole();
@@ -74,6 +74,49 @@ export function Perfil() {
 
   const perfil = dadosPorRole[tipoUsuario];
   const [abaPerfil, setAbaPerfil] = useState("comunidades");
+
+  // Estados do Modal e dos dados editáveis
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [nomeEditado, setNomeEditado] = useState(perfil.nome);
+  const [subtituloEditado, setSubtituloEditado] = useState(perfil.subtitulo);
+  const [statusEditado, setStatusEditado] = useState("Online");
+
+  // Estados temporários enquanto digita no formulário
+  const [formNome, setFormNome] = useState(perfil.nome);
+  const [formSubtitulo, setFormSubtitulo] = useState(perfil.subtitulo);
+  const [formStatus, setFormStatus] = useState("Online");
+
+  // Sincroniza se você trocar entre Aluno / Professor / Pai na barra do topo
+  useEffect(() => {
+    setNomeEditado(perfil.nome);
+    setSubtituloEditado(perfil.subtitulo);
+    setFormNome(perfil.nome);
+    setFormSubtitulo(perfil.subtitulo);
+  }, [tipoUsuario]);
+
+  // Gera as iniciais automaticamente (ex: "Pedro Marques" -> "PM")
+  const iniciaisGeradas = nomeEditado
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((parte) => parte[0].toUpperCase())
+    .join("");
+
+  const abrirModalEdicao = () => {
+    setFormNome(nomeEditado);
+    setFormSubtitulo(subtituloEditado);
+    setFormStatus(statusEditado);
+    setIsModalOpen(true);
+  };
+
+  const salvarEdicao = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!formNome.trim()) return;
+    setNomeEditado(formNome);
+    setSubtituloEditado(formSubtitulo);
+    setStatusEditado(formStatus);
+    setIsModalOpen(false);
+  };
 
   const conquistas = [
     {
@@ -183,23 +226,26 @@ export function Perfil() {
             <div className="flex items-end gap-4 -mt-11 relative z-10">
               {/* Avatar com Margem Negativa (-mt-12 puxa ele para cima da capa verde) */}
               <div className="w-24 h-24 rounded-full bg-brand text-white font-bold text-3xl flex items-center justify-center border-4 border-surface-card shadow-sm shrink-0">
-              PM
+              {iniciaisGeradas || perfil.iniciais}
               </div>
             {/* Textos (Nome e Série) que ficarão ao lado do Avatar */}
             <div className="flex-1 pb-2">
             <h1 className="text-xl font-bold text-white mb-2">
-              Pedro Marques
+              {nomeEditado}
             </h1>
             <p className="text-xs text-content-secondary font-medium mt-0.5">
-              2º Ano B — Ensino Médio
+              {subtituloEditado}
             </p>
             <span className="inline-block mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-600">
-              Online
+              {statusEditado}
             </span>
             </div>
             {/* Botão de Editar Perfil (Alinhado à direita) */}
             <div className="pb-2">
-            <button type="button" className="px-4 py-1.5 border border-surface-border rounded-lg text-xs font-semibold text-content-secondary hover:bg-surface-subtle hover:text-content-primary transition-colors">
+            <button
+              type="button"
+              onClick={abrirModalEdicao}
+              className="px-4 py-1.5 border border-surface-border rounded-lg text-xs font-semibold text-content-secondary hover:bg-surface-subtle hover:text-content-primary transition-colors">
               Editar Perfil
             </button>
             </div> {/* Fim do botão Editar Perfil */}
@@ -360,7 +406,7 @@ export function Perfil() {
             ))}
           </div>
         )}
-        
+
         {/* Placeholder das outras abas */}
         {/* ABA: MINHAS DÚVIDAS                       */}
         {abaPerfil === "duvidas" && (
@@ -433,6 +479,84 @@ export function Perfil() {
           </div>
         )}
 </div> {/*Fim do Grid*/}
+
+      {/* MODAL DE EDITAR PERFIL*/}
+      {isModalOpen && (
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+          <div className="bg-surface-card border border-surface-border rounded-2xl shadow-xl max-w-md w-full p-6 space-y-4">
+            <div className="flex items-center justify-between border-b border-surface-border pb-3">
+              <h3 className="text-base font-bold text-content-primary">
+                Editar Perfil
+              </h3>
+              <button
+                type="button"
+                onClick={() => setIsModalOpen(false)}
+                className="text-content-secondary hover:text-content-primary p-1 rounded-lg transition-colors"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <form onSubmit={salvarEdicao} className="space-y-4">
+              <div>
+                <label className="block text-xs font-semibold text-content-secondary mb-1">
+                  Nome de Exibição
+                </label>
+                <input
+                  type="text"
+                  value={formNome}
+                  onChange={(e) => setFormNome(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl border border-surface-border bg-surface-subtle/50 text-sm text-content-primary focus:outline-none focus:border-emerald-500"
+                  required
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-content-secondary mb-1">
+                  Turma / Descrição
+                </label>
+                <input
+                  type="text"
+                  value={formSubtitulo}
+                  onChange={(e) => setFormSubtitulo(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl border border-surface-border bg-surface-subtle/50 text-sm text-content-primary focus:outline-none focus:border-emerald-500"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-content-secondary mb-1">
+                  Status Atual
+                </label>
+                <select
+                  value={formStatus}
+                  onChange={(e) => setFormStatus(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl border border-surface-border bg-surface-card text-sm text-content-primary focus:outline-none focus:border-emerald-500"
+                >
+                  <option value="Online">Online</option>
+                  <option value="Estudando">Estudando</option>
+                  <option value="Em semana de provas">Em semana de provas</option>
+                  <option value="Ocupado">Ocupado</option>
+                </select>
+              </div>
+
+              <div className="flex items-center justify-end gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setIsModalOpen(false)}
+                  className="px-4 py-2 rounded-xl border border-surface-border text-xs font-semibold text-content-secondary hover:bg-surface-subtle transition-colors"
+                >
+                  Cancelar
+                </button>
+                <button
+                  type="submit"
+                  className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-semibold transition-colors"
+                >
+                  Salvar Alterações
+                </button>
+              </div>
+            </form>
+          </div>
+</div>)} {/* Fim editar Perfil*/}
 </div> /* Fim da div principal */        
   );
 }
