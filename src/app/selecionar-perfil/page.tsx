@@ -38,7 +38,7 @@ const PROFILE_OPTIONS: ProfileOption[] = [
     role: "PROFESSOR",
     title: "Professor",
     badge: "Painel Docente",
-    description: "Gerencie turmas, diários e lançamentos",
+    description: "Carlos Mendes (Professor de Física) • Gerencie turmas, diários e lançamentos",
     icon: BookOpen,
     accentColor: "text-blue-600",
     iconBg: "bg-blue-50 text-blue-600 border-blue-200/60",

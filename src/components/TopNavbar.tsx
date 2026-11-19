@@ -31,7 +31,7 @@ interface NotificationItem {
 const INITIAL_NOTIFICATIONS: NotificationItem[] = [
   {
     id: "1",
-    sender: "Prof. Ricardo Mendes",
+    sender: "Carlos Mendes",
     content: "Publicou um novo material de apoio no fórum de Física Geral.",
     time: "há 15 min",
     unread: true,
@@ -142,15 +142,32 @@ export function TopNavbar() {
     );
   };
 
-  // Rótulo amigável para o cargo
+  // Rótulo e identidade amigável para o cargo
   const roleDisplayLabel =
     role === "ALUNO"
       ? "Aluno"
       : role === "PROFESSOR"
-      ? "Professor"
+      ? "Professor de Física"
       : role === "PAI"
       ? "Responsável"
       : "Visitante";
+
+  const activeUserName =
+    role === "PROFESSOR"
+      ? "Carlos Mendes"
+      : role === "PAI"
+      ? "Roberto Marques"
+      : "Pedro Marques";
+
+  const activeUserEmail =
+    role === "PROFESSOR"
+      ? "carlos.mendes@cepi.edu.br"
+      : role === "PAI"
+      ? "roberto.marques@cepi.edu.br"
+      : "pedro.marques@cepi.edu.br";
+
+  const activeUserInitials =
+    role === "PROFESSOR" ? "CM" : role === "PAI" ? "RM" : "PM";
 
   // Oculta a TopNavbar antes da montagem no cliente, se o usuário não estiver autenticado ou estiver nas rotas de login/seleção
   if (!isMounted || !isAuthenticated || pathname === "/selecionar-perfil" || pathname === "/login") {
@@ -256,7 +273,7 @@ export function TopNavbar() {
                   <div className="space-y-0.5">
                     {[
                       { label: "Física Geral • 3º Ano", cat: "Disciplina" },
-                      { label: "Prof. Ricardo Mendes", cat: "Docente" },
+                      { label: "Carlos Mendes", cat: "Docente" },
                       { label: "Avisos da Coordenação", cat: "Mural" },
                     ].map((item, idx) => (
                       <button
@@ -395,11 +412,11 @@ export function TopNavbar() {
                 }`}
               >
                 <div className="w-8 h-8 rounded-lg bg-brand-soft text-brand-dark font-bold text-xs flex items-center justify-center border border-brand/20">
-                  PM
+                  {activeUserInitials}
                 </div>
                 <div className="hidden sm:flex flex-col text-left">
                   <span className="text-xs font-semibold text-content-primary leading-tight">
-                    Pedro Marques
+                    {activeUserName}
                   </span>
                   <span className="text-[10px] font-medium text-content-secondary leading-none mt-0.5">
                     {roleDisplayLabel}
@@ -418,10 +435,10 @@ export function TopNavbar() {
                   {/* Cabeçalho do Usuário */}
                   <div className="px-3 py-2.5 bg-surface-subtle rounded-lg border border-surface-border/60 mb-1">
                     <p className="text-xs font-semibold text-content-primary">
-                      Pedro Marques
+                      {activeUserName}
                     </p>
                     <p className="text-[11px] text-content-secondary truncate mt-0.5">
-                      pedro.marques@cepi.edu.br
+                      {activeUserEmail}
                     </p>
                     <div className="mt-2">
                       <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-brand-soft text-brand-dark">

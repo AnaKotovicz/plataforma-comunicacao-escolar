@@ -46,7 +46,7 @@ const ROLE_CONFIGS: Record<Role, RoleConfig> = {
   },
   PROFESSOR: {
     role: "PROFESSOR",
-    badgeLabel: "Acesso como Professor",
+    badgeLabel: "Carlos Mendes • Professor de Física",
     icon: BookOpen,
     inputLabel: "E-mail Institucional",
     inputPlaceholder: "prof@riseup.com ou matrícula",

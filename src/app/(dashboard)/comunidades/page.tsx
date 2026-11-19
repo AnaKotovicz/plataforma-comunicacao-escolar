@@ -65,7 +65,7 @@ export default function ComunidadesPage() {
       .replace(/(^-|-$)/g, "");
 
     const autorAtual =
-      role === "PROFESSOR" ? "Prof. Ricardo Mendes" : "Pedro Marques";
+      role === "PROFESSOR" ? "Carlos Mendes" : "Pedro Marques";
 
     const novaComunidade: ComunidadeItem = {
       id: `${slug || "comunidade"}-${Date.now()}`,
@@ -82,7 +82,7 @@ export default function ComunidadesPage() {
           id: `post-${Date.now()}`,
           autor: autorAtual,
           cargo: role === "PROFESSOR" ? "Professor" : "Aluno",
-          iniciais: role === "PROFESSOR" ? "RM" : "PM",
+          iniciais: role === "PROFESSOR" ? "CM" : "PM",
           tempo: "agora mesmo",
           conteudo: `Comunidade "${tituloLimpo}" criada! Utilize este mural para compartilhar materiais, avisos e discussões.`,
           curtidas: 1,
