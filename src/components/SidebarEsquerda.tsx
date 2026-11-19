@@ -21,7 +21,7 @@ import {
   Settings,
   LogOut,
 } from "lucide-react";
-import { useRole } from "@/context/RoleContext";
+import { useRole } from "../context/RoleContext";
 
 export function SidebarEsquerda() {
   const { role, logout, isMobileMenuOpen, closeMobileMenu } = useRole();
@@ -29,7 +29,6 @@ export function SidebarEsquerda() {
   const pathname = usePathname();
   const [isAcademicoOpen, setIsAcademicoOpen] = useState(true);
 
-  // Itens comuns da navegação principal
   const canAccessDuvidas = role !== "PAI";
 
   const mainMenuItems = [
@@ -41,7 +40,6 @@ export function SidebarEsquerda() {
     { id: "perfil", label: "Perfil", icon: User, href: "/perfil" },
   ];
 
-  // Itens do módulo Acadêmico para Aluno
   const alunoAcademicoItems = [
     { id: "agenda", label: "Agenda", icon: NotebookText, href: "/agenda" },
     { id: "comunicados", label: "Comunicados", icon: Megaphone, href: "/comunicados" },
@@ -50,7 +48,6 @@ export function SidebarEsquerda() {
     { id: "horarios", label: "Horários", icon: Clock, href: "/horarios" },
   ];
 
-  // Itens do módulo Acadêmico para Professor
   const professorAcademicoItems = [
     { id: "turmas", label: "Turmas", icon: BookOpen, href: "/turmas" },
     { id: "lancamento-notas", label: "Lançamento de Notas", icon: FileCheck, href: "/lancamento-notas" },
@@ -65,7 +62,6 @@ export function SidebarEsquerda() {
       ? alunoAcademicoItems
       : [];
 
-  // Itens do módulo Sistema & Conta (Aluno e Professor)
   const sistemaItems = [
     { id: "ocorrencia", label: "Ocorrência", icon: AlertCircle, href: "/ocorrencia" },
     { id: "configuracoes", label: "Configurações", icon: Settings, href: "/configuracoes" },
@@ -104,7 +100,7 @@ export function SidebarEsquerda() {
         })}
       </nav>
 
-      {/* Card 2 - Dropdown Acadêmico (Visão de ALUNO e PROFESSOR) */}
+      {/* Card 2 - Dropdown Acadêmico */}
       {(role === "ALUNO" || role === "PROFESSOR") && (
         <div className="bg-white p-3 rounded-2xl border border-slate-200/80 shadow-sm">
           <button
@@ -153,7 +149,7 @@ export function SidebarEsquerda() {
         </div>
       )}
 
-      {/* Card 3 - Sistema & Conta (Fluido - ALUNO e PROFESSOR) */}
+      {/* Card 3 - Sistema & Conta */}
       {(role === "ALUNO" || role === "PROFESSOR") && (
         <div className="bg-white p-3 rounded-2xl border border-slate-200/80 shadow-sm space-y-1">
           {sistemaItems.map((item) => {
