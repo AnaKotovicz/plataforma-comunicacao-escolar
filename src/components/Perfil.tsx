@@ -163,8 +163,8 @@ export function Perfil() {
       tipoUsuario === "PROFESSOR" ? "Perfil do Professor" : "Perfil do Responsável";
 
     return (
-      <div className="flex-1 max-w-2xl mx-auto w-full">
-        <div className="bg-surface-card rounded-2xl shadow-card border border-surface-border p-10 flex flex-col items-center text-center space-y-3">
+      <div className="flex-1 w-full">
+        <div className="bg-surface-card rounded-2xl shadow-card border border-surface-border p-10 flex flex-col items-center text-center space-y-3 w-full">
           <div className="w-14 h-14 rounded-full bg-amber-500/15 text-amber-600 flex items-center justify-center mb-1">
             <Construction className="w-7 h-7" />
           </div>
@@ -186,7 +186,7 @@ export function Perfil() {
   }
 
   return (
-    <div className="flex-1 space-y-6 max-w-2xl mx-auto w-full">   
+    <div className="flex-1 space-y-6 w-full">   
     {/* CARD DO CABEÇALHO */}
       <div className="bg-surface-card rounded-2xl shadow-card border border-surface-border overflow-hidden">
       {/* Usei h-32 para dar altura e um bg-gradient para ficar mais bonito que um verde chapado */}
@@ -195,35 +195,38 @@ export function Perfil() {
         </div>
           {/*Área de Informações (Abaixo da capa)*/}
           <div className="px-6 pb-6">
-            {/* Container Flex para alinhar o Avatar e os Textos lado a lado */}
-            <div className="flex items-end gap-4 -mt-11 relative z-10">
-              {/* Avatar com Margem Negativa (-mt-12 puxa ele para cima da capa verde) */}
-              <div className="w-24 h-24 rounded-full bg-brand text-white font-bold text-3xl flex items-center justify-center border-4 border-surface-card shadow-sm shrink-0">
-              {iniciaisGeradas || perfil.iniciais}
+            {/* Container Flex: Coluna no Mobile (< sm) e Linha no Desktop (sm:) */}
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 sm:-mt-11 relative z-10">
+              {/* Avatar com Margem Negativa no Mobile (-mt-12) e alinhado pelo container no Desktop (sm:mt-0) */}
+              <div className="-mt-12 sm:mt-0 w-24 h-24 rounded-full bg-brand text-white font-bold text-3xl flex items-center justify-center border-4 border-surface-card shadow-sm shrink-0">
+                {iniciaisGeradas || perfil.iniciais}
               </div>
-            {/* Textos (Nome e Série) que ficarão ao lado do Avatar */}
-            <div className="flex-1 pb-2">
-            <h1 className="text-xl font-bold text-white mb-2">
-              {nomeEditado}
-            </h1>
-            <p className="text-xs text-content-secondary font-medium mt-0.5">
-              {subtituloEditado}
-            </p>
-            <span className="inline-block mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-600">
-              {statusEditado}
-            </span>
-            </div>
-            {/* Botão de Editar Perfil (Alinhado à direita) */}
-            <div className="pb-2">
-            <button
-              type="button"
-              onClick={abrirModalEdicao}
-              className="px-4 py-1.5 border border-surface-border rounded-lg text-xs font-semibold text-content-secondary hover:bg-surface-subtle hover:text-content-primary transition-colors">
-              Editar Perfil
-            </button>
-            </div> {/* Fim do botão Editar Perfil */}
+
+              {/* Textos (Nome, Série e Status) */}
+              <div className="w-full sm:flex-1 min-w-0 sm:pb-2">
+                <h1 className="text-xl sm:text-2xl font-bold text-slate-900 sm:text-white sm:mb-2 whitespace-nowrap truncate">
+                  {nomeEditado}
+                </h1>
+                <p className="text-xs text-content-secondary font-medium mt-0.5">
+                  {subtituloEditado}
+                </p>
+                <span className="inline-block mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-600">
+                  {statusEditado}
+                </span>
+              </div>
+
+              {/* Botão de Editar Perfil */}
+              <div className="sm:pb-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={abrirModalEdicao}
+                  className="px-4 py-1.5 border border-surface-border rounded-lg text-xs font-semibold text-content-secondary hover:bg-surface-subtle hover:text-content-primary transition-colors"
+                >
+                  Editar Perfil
+                </button>
+              </div> {/* Fim do botão Editar Perfil */}
             </div> {/* Fim do Container Flex */}
-            </div> {/* Fim da Área de Informações */}
+          </div> {/* Fim da Área de Informações */}
             </div>  {/*Fim dessa parte de card do perfil*/}                
             {/* CARD DE NÍVEL E XP */}
             <div className="bg-surface-card rounded-2xl shadow-card border border-surface-border p-5 space-y-4">
