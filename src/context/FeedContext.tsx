@@ -223,7 +223,7 @@ export function FeedProvider({ children }: { children: React.ReactNode }) {
     role === "ALUNO"
       ? { nome: "Pedro Marques", papel: "Aluno", avatarText: "PM" }
       : role === "PROFESSOR"
-      ? { nome: "Prof. Carlos Mendes", papel: "Professor", avatarText: "CM" }
+      ? { nome: "Carlos Mendes", papel: "Professor", avatarText: "CM" }
       : { nome: "Roberto Marques (Pai)", papel: "Responsável", avatarText: "RM" };
 
   const addPost = (

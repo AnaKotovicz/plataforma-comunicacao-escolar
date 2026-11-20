@@ -103,13 +103,13 @@ export const COMUNIDADES_CATALOGO: Record<string, ComunidadeItem> = {
     bannerClass: "bg-gradient-to-br from-indigo-100 via-blue-100 to-violet-200",
     descricao:
       "Mural acadêmico de Física do 2º Ano B: Termodinâmica, Óptica Geométrica, roteiros de laboratório e discussões de experimentos.",
-    responsavel: "Prof. Ricardo Mendes",
+    responsavel: "Carlos Mendes",
     posts: [
       {
         id: "f2b-1",
-        autor: "Prof. Ricardo Mendes",
+        autor: "Carlos Mendes",
         cargo: "Professor",
-        iniciais: "RM",
+        iniciais: "CM",
         tempo: "há 40 min",
         conteudo:
           "Lembrete importante: amanhã faremos a prática de Calorimetria no Laboratório 2. Tragam o roteiro impresso ou no tablet.",
@@ -144,13 +144,13 @@ export const COMUNIDADES_CATALOGO: Record<string, ComunidadeItem> = {
     bannerClass: "bg-gradient-to-br from-slate-200 via-slate-300 to-slate-400",
     descricao:
       "Comunidade da turma 1º Ano A — Cinemática Escalar, Vetores e Leis de Newton.",
-    responsavel: "Prof. Ricardo Mendes",
+    responsavel: "Carlos Mendes",
     posts: [
       {
         id: "f1a-1",
-        autor: "Prof. Ricardo Mendes",
+        autor: "Carlos Mendes",
         cargo: "Professor",
-        iniciais: "RM",
+        iniciais: "CM",
         tempo: "há 1 hora",
         conteudo:
           "Parabéns pelo desempenho no experimento de Movimento Uniformemente Variado! Os gráficos de posição x tempo ficaram excelentes.",
@@ -168,13 +168,13 @@ export const COMUNIDADES_CATALOGO: Record<string, ComunidadeItem> = {
     bannerClass: "bg-gradient-to-br from-slate-100 via-blue-100 to-slate-300",
     descricao:
       "Comunidade da turma 1º Ano B — Mecânica Clássica, Dinâmica e Conservação de Energia.",
-    responsavel: "Prof. Ricardo Mendes",
+    responsavel: "Carlos Mendes",
     posts: [
       {
         id: "f1b-1",
-        autor: "Prof. Ricardo Mendes",
+        autor: "Carlos Mendes",
         cargo: "Professor",
-        iniciais: "RM",
+        iniciais: "CM",
         tempo: "há 3 horas",
         conteudo:
           "Pessoal do 1º B, o gabarito comentado da lista de Leis de Newton já está fixado nos arquivos da disciplina.",
@@ -192,13 +192,13 @@ export const COMUNIDADES_CATALOGO: Record<string, ComunidadeItem> = {
     bannerClass: "bg-gradient-to-br from-blue-200 via-indigo-200 to-blue-300",
     descricao:
       "Comunidade da turma 2º Ano A — Termologia, Dilatação Térmica e Ondulatória.",
-    responsavel: "Prof. Ricardo Mendes",
+    responsavel: "Carlos Mendes",
     posts: [
       {
         id: "f2a-1",
-        autor: "Prof. Ricardo Mendes",
+        autor: "Carlos Mendes",
         cargo: "Professor",
-        iniciais: "RM",
+        iniciais: "CM",
         tempo: "ontem",
         conteudo:
           "Slides sobre Propagação de Calor e Gases Perfeitos atualizados para revisão do simulado.",
@@ -216,13 +216,13 @@ export const COMUNIDADES_CATALOGO: Record<string, ComunidadeItem> = {
     bannerClass: "bg-gradient-to-br from-emerald-100 via-teal-100 to-cyan-200",
     descricao:
       "Comunidade da turma 3º Ano A — Eletrostática, Eletrodinâmica, Magnetismo e Física Moderna para o ENEM.",
-    responsavel: "Prof. Ricardo Mendes",
+    responsavel: "Carlos Mendes",
     posts: [
       {
         id: "f3a-1",
-        autor: "Prof. Ricardo Mendes",
+        autor: "Carlos Mendes",
         cargo: "Professor",
-        iniciais: "RM",
+        iniciais: "CM",
         tempo: "há 4 horas",
         conteudo:
           "Atenção 3º A: selecionei as 15 questões mais recorrentes de Circuitos Elétricos no ENEM para resolvermos na sexta-feira.",
@@ -240,13 +240,13 @@ export const COMUNIDADES_CATALOGO: Record<string, ComunidadeItem> = {
     bannerClass: "bg-gradient-to-br from-emerald-100 via-green-100 to-teal-200",
     descricao:
       "Comunidade da turma 3º Ano B — Revisão intensiva de Eletromagnetismo e Física Contemporânea.",
-    responsavel: "Prof. Ricardo Mendes",
+    responsavel: "Carlos Mendes",
     posts: [
       {
         id: "f3b-1",
-        autor: "Prof. Ricardo Mendes",
+        autor: "Carlos Mendes",
         cargo: "Professor",
-        iniciais: "RM",
+        iniciais: "CM",
         tempo: "ontem",
         conteudo:
           "Roteiro do laboratório de Associação de Resistores e Lei de Ohm liberado para os grupos.",
@@ -280,9 +280,9 @@ export const COMUNIDADES_CATALOGO: Record<string, ComunidadeItem> = {
       },
       {
         id: "c7a-2",
-        autor: "Ana Oliveira",
+        autor: "Joaquim Marques",
         cargo: "Aluno",
-        iniciais: "AO",
+        iniciais: "JM",
         tempo: "ontem",
         conteudo:
           "Nosso grupo já terminou a maquete sobre o Bioma Cerrado para a apresentação de sexta!",
@@ -496,11 +496,11 @@ export const VISAO_PAIS_DEPENDENTES: DependenteComunidades[] = [
     ],
   },
   {
-    id: "ana",
-    nome: "Ana",
-    tituloSecao: "COMUNIDADES DE ANA",
+    id: "joaquim",
+    nome: "Joaquim",
+    tituloSecao: "COMUNIDADES DE JOAQUIM",
     subtitulo: "7º Ano A • Ensino Fundamental",
-    iniciais: "AO",
+    iniciais: "JM",
     avatarClass: "bg-pink-600 text-white",
     comunidades: [
       {

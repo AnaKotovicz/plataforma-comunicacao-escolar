@@ -101,9 +101,9 @@ export default function ComunidadeDetalhePage({
     const isProf = role === "PROFESSOR";
     const novoPost: ComunidadePost = {
       id: `novo-${Date.now()}`,
-      autor: isProf ? "Prof. Ricardo Mendes" : "Pedro Marques",
+      autor: isProf ? "Carlos Mendes" : "Pedro Marques",
       cargo: isProf ? "Professor" : "Aluno",
-      iniciais: isProf ? "RM" : "PM",
+      iniciais: isProf ? "CM" : "PM",
       tempo: "agora mesmo",
       conteudo: texto,
       curtidas: 0,

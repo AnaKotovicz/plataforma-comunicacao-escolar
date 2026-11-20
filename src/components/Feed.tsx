@@ -36,8 +36,8 @@ export function Feed() {
       badge: "Estudante",
     },
     PROFESSOR: {
-      tituloMural: "Mural Escolar • Painel do Professor",
-      subtitulo: "Conectado como Prof. Carlos Mendes (Física Geral)",
+      tituloMural: "Mural Escolar • Carlos Mendes (Professor de Física)",
+      subtitulo: "Conectado como Carlos Mendes (Professor de Física)",
       icone: BookOpen,
       placeholder: "Publicar lista de exercícios, comunicado ou desafio para as turmas...",
       allowedTipos: ["Material", "Aviso", "Desafio/Revisão", "Post"] as const,
