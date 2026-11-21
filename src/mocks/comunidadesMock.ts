@@ -136,6 +136,174 @@ export const COMUNIDADES_CATALOGO: Record<string, ComunidadeItem> = {
       },
     ],
   },
+  "quimica-2b": {
+    id: "quimica-2b",
+    titulo: "Química — 2º B",
+    membros: 32,
+    categoria: "Turma",
+    bannerClass: "bg-gradient-to-br from-teal-100 via-emerald-100 to-cyan-200",
+    descricao:
+      "Espaço da turma 2º Ano B para Físico-Química, Soluções, Termoquímica, Cinética Química e práticas de laboratório.",
+    responsavel: "Prof. Eduardo Braga",
+    posts: [
+      {
+        id: "q2b-1",
+        autor: "Prof. Eduardo Braga",
+        cargo: "Professor",
+        iniciais: "EB",
+        tempo: "há 2 horas",
+        conteudo:
+          "Turma, publiquei a lista de exercícios sobre Entalpia de Formação e Lei de Hess para revisarmos antes da avaliação.",
+        curtidas: 16,
+        respostas: 3,
+        fixado: true,
+      },
+    ],
+  },
+  "biologia-2b": {
+    id: "biologia-2b",
+    titulo: "Biologia — 2º B",
+    membros: 32,
+    categoria: "Turma",
+    bannerClass: "bg-gradient-to-br from-emerald-100 via-green-100 to-lime-200",
+    descricao:
+      "Mural de Biologia do 2º Ano B: Seres Vivos, Botânica, Zoologia e Fisiologia Comparada.",
+    responsavel: "Profª. Renata Vasconcelos",
+    posts: [
+      {
+        id: "b2b-1",
+        autor: "Profª. Renata Vasconcelos",
+        cargo: "Professor",
+        iniciais: "RV",
+        tempo: "há 3 horas",
+        conteudo:
+          "Os slides comparativos sobre Sistemas Circulatórios dos Vertebrados já estão disponíveis para estudo.",
+        curtidas: 19,
+        respostas: 4,
+        fixado: true,
+      },
+    ],
+  },
+  "historia-2b": {
+    id: "historia-2b",
+    titulo: "História — 2º B",
+    membros: 32,
+    categoria: "Turma",
+    bannerClass: "bg-gradient-to-br from-amber-100 via-orange-100 to-yellow-200",
+    descricao:
+      "Mural de História do 2º Ano B: Brasil Império, Revoluções Industriais, Século XIX e análise de fontes históricas.",
+    responsavel: "Prof. Gustavo Lemos",
+    posts: [
+      {
+        id: "h2b-1",
+        autor: "Prof. Gustavo Lemos",
+        cargo: "Professor",
+        iniciais: "GL",
+        tempo: "há 5 horas",
+        conteudo:
+          "Compartilhei os textos de apoio para o debate de sexta-feira sobre o Segundo Reinado e a crise do sistema escravista.",
+        curtidas: 14,
+        respostas: 2,
+        fixado: true,
+      },
+    ],
+  },
+  "geografia-2b": {
+    id: "geografia-2b",
+    titulo: "Geografia — 2º B",
+    membros: 32,
+    categoria: "Turma",
+    bannerClass: "bg-gradient-to-br from-sky-100 via-cyan-100 to-teal-200",
+    descricao:
+      "Mural de Geografia do 2º Ano B: Geopolítica Mundial, Industrialização, Urbanização e Demografia.",
+    responsavel: "Profª. Patrícia Nunes",
+    posts: [
+      {
+        id: "g2b-1",
+        autor: "Profª. Patrícia Nunes",
+        cargo: "Professor",
+        iniciais: "PN",
+        tempo: "ontem",
+        conteudo:
+          "Mapas temáticos sobre matriz energética brasileira e transição sustentável adicionados para o seminário.",
+        curtidas: 15,
+        respostas: 3,
+        fixado: true,
+      },
+    ],
+  },
+  "portugues-2b": {
+    id: "portugues-2b",
+    titulo: "Português — 2º B",
+    membros: 32,
+    categoria: "Turma",
+    bannerClass: "bg-gradient-to-br from-rose-100 via-pink-100 to-fuchsia-200",
+    descricao:
+      "Mural de Língua Portuguesa e Literatura do 2º Ano B: Sintaxe do Período Composto, Romantismo, Realismo e Redação.",
+    responsavel: "Prof. Marcos Vinícius",
+    posts: [
+      {
+        id: "p2b-1",
+        autor: "Prof. Marcos Vinícius",
+        cargo: "Professor",
+        iniciais: "MV",
+        tempo: "há 4 horas",
+        conteudo:
+          "Leitura recomendada da semana: contos selecionados de Machado de Assis para nossa roda de análise literária.",
+        curtidas: 22,
+        respostas: 5,
+        fixado: true,
+      },
+    ],
+  },
+  "filosofia-2b": {
+    id: "filosofia-2b",
+    titulo: "Filosofia — 2º B",
+    membros: 32,
+    categoria: "Turma",
+    bannerClass: "bg-gradient-to-br from-violet-100 via-purple-100 to-indigo-200",
+    descricao:
+      "Mural de Filosofia do 2º Ano B: Epistemologia Moderna, Racionalismo, Empirismo e Ética Kantiana.",
+    responsavel: "Prof. Henrique Paiva",
+    posts: [
+      {
+        id: "fil2b-1",
+        autor: "Prof. Henrique Paiva",
+        cargo: "Professor",
+        iniciais: "HP",
+        tempo: "ontem",
+        conteudo:
+          "Roteiro de leitura sobre o Discurso do Método (Descartes) e a dúvida metódica disponível para a aula de quarta-feira.",
+        curtidas: 13,
+        respostas: 2,
+        fixado: true,
+      },
+    ],
+  },
+  "sociologia-2b": {
+    id: "sociologia-2b",
+    titulo: "Sociologia — 2º B",
+    membros: 32,
+    categoria: "Turma",
+    bannerClass: "bg-gradient-to-br from-orange-100 via-amber-100 to-rose-200",
+    descricao:
+      "Mural de Sociologia do 2º Ano B: Cultura, Trabalho, Cidadania, Movimentos Sociais e Clássicos da Sociologia.",
+    responsavel: "Profª. Cláudia Ribeiro",
+    posts: [
+      {
+        id: "soc2b-1",
+        autor: "Profª. Cláudia Ribeiro",
+        cargo: "Professor",
+        iniciais: "CR",
+        tempo: "há 1 dia",
+        conteudo:
+          "Questões orientadoras sobre mundo do trabalho e transformação digital publicadas para preparação do repertório do ENEM.",
+        curtidas: 17,
+        respostas: 4,
+        fixado: true,
+      },
+    ],
+  },
   "fisica-1a": {
     id: "fisica-1a",
     titulo: "Física — 1º A",
@@ -256,6 +424,30 @@ export const COMUNIDADES_CATALOGO: Record<string, ComunidadeItem> = {
       },
     ],
   },
+  "matematica-7a": {
+    id: "matematica-7a",
+    titulo: "Matemática — 7º A",
+    membros: 28,
+    categoria: "Turma",
+    bannerClass: "bg-gradient-to-br from-blue-100 via-sky-100 to-cyan-200",
+    descricao:
+      "Espaço da turma do 7º Ano A do Ensino Fundamental para Números Inteiros, Equações do 1º Grau, Razão, Proporção e Geometria.",
+    responsavel: "Prof. Leonardo Farias",
+    posts: [
+      {
+        id: "m7a-1",
+        autor: "Prof. Leonardo Farias",
+        cargo: "Professor",
+        iniciais: "LF",
+        tempo: "há 2 horas",
+        conteudo:
+          "Turma do 7º A, publiquei a trilha de desafios sobre operações com números negativos e ângulos internos de polígonos!",
+        curtidas: 15,
+        respostas: 3,
+        fixado: true,
+      },
+    ],
+  },
   "ciencias-7a": {
     id: "ciencias-7a",
     titulo: "Ciências — 7º A",
@@ -288,6 +480,102 @@ export const COMUNIDADES_CATALOGO: Record<string, ComunidadeItem> = {
           "Nosso grupo já terminou a maquete sobre o Bioma Cerrado para a apresentação de sexta!",
         curtidas: 14,
         respostas: 3,
+      },
+    ],
+  },
+  "historia-7a": {
+    id: "historia-7a",
+    titulo: "História — 7º A",
+    membros: 28,
+    categoria: "Turma",
+    bannerClass: "bg-gradient-to-br from-amber-100 via-yellow-100 to-orange-200",
+    descricao:
+      "Espaço da turma do 7º Ano A do Ensino Fundamental para Renascimento Cultural, Grandes Navegações e Formação do Mundo Moderno.",
+    responsavel: "Prof. Gustavo Lemos",
+    posts: [
+      {
+        id: "h7a-1",
+        autor: "Prof. Gustavo Lemos",
+        cargo: "Professor",
+        iniciais: "GL",
+        tempo: "há 4 horas",
+        conteudo:
+          "Pessoal, confiram o mapa interativo das rotas marítimas do século XV que projetamos em sala hoje.",
+        curtidas: 12,
+        respostas: 2,
+        fixado: true,
+      },
+    ],
+  },
+  "geografia-7a": {
+    id: "geografia-7a",
+    titulo: "Geografia — 7º A",
+    membros: 28,
+    categoria: "Turma",
+    bannerClass: "bg-gradient-to-br from-emerald-100 via-teal-100 to-green-200",
+    descricao:
+      "Espaço da turma do 7º Ano A do Ensino Fundamental para Regionalização do Território Brasileiro, Domínios Morfoclimáticos e População.",
+    responsavel: "Profª. Patrícia Nunes",
+    posts: [
+      {
+        id: "g7a-1",
+        autor: "Profª. Patrícia Nunes",
+        cargo: "Professor",
+        iniciais: "PN",
+        tempo: "ontem",
+        conteudo:
+          "Roteiro do trabalho em dupla sobre as 5 macrorregiões do IBGE disponível para download!",
+        curtidas: 14,
+        respostas: 3,
+        fixado: true,
+      },
+    ],
+  },
+  "portugues-7a": {
+    id: "portugues-7a",
+    titulo: "Português — 7º A",
+    membros: 28,
+    categoria: "Turma",
+    bannerClass: "bg-gradient-to-br from-indigo-100 via-violet-100 to-purple-200",
+    descricao:
+      "Espaço da turma do 7º Ano A do Ensino Fundamental para Leitura, Produção Textual, Gêneros Narrativos e Gramática.",
+    responsavel: "Profª. Juliana Martins",
+    posts: [
+      {
+        id: "p7a-1",
+        autor: "Profª. Juliana Martins",
+        cargo: "Professor",
+        iniciais: "JM",
+        tempo: "há 6 horas",
+        conteudo:
+          "Lembrete: tragam o livro paradidático de crônicas na aula de quinta-feira para nossa oficina de escrita criativa.",
+        curtidas: 18,
+        respostas: 4,
+        fixado: true,
+      },
+    ],
+  },
+  "filosofia-7a": {
+    id: "filosofia-7a",
+    titulo: "Filosofia — 7º A",
+    membros: 28,
+    categoria: "Turma",
+    bannerClass: "bg-gradient-to-br from-fuchsia-100 via-purple-100 to-pink-200",
+    descricao:
+      "Espaço da turma do 7º Ano A do Ensino Fundamental para Introdução ao Pensar Filosófico, Diálogo, Ética e Convivência.",
+    responsavel: "Prof. Henrique Paiva",
+    posts: [
+      {
+        id: "fil7a-1",
+        autor: "Prof. Henrique Paiva",
+        cargo: "Professor",
+        iniciais: "HP",
+        tempo: "há 1 dia",
+        conteudo:
+          "Pergunta da roda de conversa desta semana: 'Por que fazemos perguntas sobre o mundo?' — registrem suas reflexões no caderno!",
+        curtidas: 11,
+        respostas: 2,
+        fixado: true,
       },
     ],
   },
@@ -428,6 +716,13 @@ export const VISAO_ALUNO_SECOES = {
   minhaTurma: [
     COMUNIDADES_CATALOGO["matematica-2b"],
     COMUNIDADES_CATALOGO["fisica-2b"],
+    COMUNIDADES_CATALOGO["quimica-2b"],
+    COMUNIDADES_CATALOGO["biologia-2b"],
+    COMUNIDADES_CATALOGO["historia-2b"],
+    COMUNIDADES_CATALOGO["geografia-2b"],
+    COMUNIDADES_CATALOGO["portugues-2b"],
+    COMUNIDADES_CATALOGO["filosofia-2b"],
+    COMUNIDADES_CATALOGO["sociologia-2b"],
   ],
   tematicas: [
     COMUNIDADES_CATALOGO["enem-vestibular"],
@@ -467,7 +762,7 @@ export const VISAO_PAIS_DEPENDENTES: DependenteComunidades[] = [
     nome: "Pedro",
     tituloSecao: "COMUNIDADES DE PEDRO",
     subtitulo: "2º Ano B • Ensino Médio",
-    iniciais: "PO",
+    iniciais: "PM",
     avatarClass: "bg-blue-600 text-white",
     comunidades: [
       {
@@ -479,6 +774,37 @@ export const VISAO_PAIS_DEPENDENTES: DependenteComunidades[] = [
         ...COMUNIDADES_CATALOGO["fisica-2b"],
         bannerClass: "bg-indigo-100/80",
         novosPosts: 1,
+      },
+      {
+        ...COMUNIDADES_CATALOGO["quimica-2b"],
+        bannerClass: "bg-teal-100/80",
+        novosPosts: 2,
+      },
+      {
+        ...COMUNIDADES_CATALOGO["biologia-2b"],
+        bannerClass: "bg-emerald-100/80",
+      },
+      {
+        ...COMUNIDADES_CATALOGO["historia-2b"],
+        bannerClass: "bg-amber-100/80",
+        novosPosts: 1,
+      },
+      {
+        ...COMUNIDADES_CATALOGO["geografia-2b"],
+        bannerClass: "bg-sky-100/80",
+      },
+      {
+        ...COMUNIDADES_CATALOGO["portugues-2b"],
+        bannerClass: "bg-rose-100/80",
+        novosPosts: 2,
+      },
+      {
+        ...COMUNIDADES_CATALOGO["filosofia-2b"],
+        bannerClass: "bg-violet-100/80",
+      },
+      {
+        ...COMUNIDADES_CATALOGO["sociologia-2b"],
+        bannerClass: "bg-orange-100/80",
       },
       {
         ...COMUNIDADES_CATALOGO["enem-vestibular"],
@@ -504,9 +830,32 @@ export const VISAO_PAIS_DEPENDENTES: DependenteComunidades[] = [
     avatarClass: "bg-pink-600 text-white",
     comunidades: [
       {
+        ...COMUNIDADES_CATALOGO["matematica-7a"],
+        bannerClass: "bg-sky-100/80",
+        novosPosts: 2,
+      },
+      {
         ...COMUNIDADES_CATALOGO["ciencias-7a"],
         bannerClass: "bg-pink-100/80",
         novosPosts: 4,
+      },
+      {
+        ...COMUNIDADES_CATALOGO["historia-7a"],
+        bannerClass: "bg-amber-100/80",
+        novosPosts: 1,
+      },
+      {
+        ...COMUNIDADES_CATALOGO["geografia-7a"],
+        bannerClass: "bg-emerald-100/80",
+      },
+      {
+        ...COMUNIDADES_CATALOGO["portugues-7a"],
+        bannerClass: "bg-indigo-100/80",
+        novosPosts: 3,
+      },
+      {
+        ...COMUNIDADES_CATALOGO["filosofia-7a"],
+        bannerClass: "bg-fuchsia-100/80",
       },
       {
         ...COMUNIDADES_CATALOGO["programacao-robotica"],

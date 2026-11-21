@@ -249,7 +249,7 @@ export default function ComunidadeDetalhePage({
             <div className="flex items-center justify-between p-2.5 bg-brand-soft/30 border border-brand/20 rounded-xl">
               <div className="flex items-center gap-2.5 min-w-0">
                 <div className="w-8 h-8 rounded-lg bg-brand-soft text-brand flex items-center justify-center shrink-0">
-                  <FileText className="w-4 h-4 stroke-[2]" />
+                  <FileText className="w-4 h-4 stroke-2" />
                 </div>
                 <div className="min-w-0">
                   <p className="text-xs font-semibold text-slate-900 truncate">
@@ -381,7 +381,7 @@ export default function ComunidadeDetalhePage({
                   <div className="mt-3.5 flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-brand/40 transition-colors">
                     <div className="flex items-center gap-3 min-w-0">
                       <div className="w-9 h-9 rounded-lg bg-brand-soft text-brand flex items-center justify-center shrink-0">
-                        <FileText className="w-4 h-4 stroke-[2]" />
+                        <FileText className="w-4 h-4 stroke-2" />
                       </div>
                       <div className="min-w-0">
                         <p className="text-xs font-semibold text-slate-900 truncate">

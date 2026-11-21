@@ -56,7 +56,7 @@ export function Feed() {
   const RoleIcon = roleConfig.icone;
 
   return (
-    <div className="flex-1 space-y-6 max-w-2xl mx-auto w-full">
+    <div className="flex-1 space-y-6 w-full">
       {/* Barra de Contexto do Feed na Rede Social */}
       <div className="flex items-center justify-between px-1 text-xs text-content-secondary">
         <span className="font-semibold text-content-primary flex items-center gap-2">

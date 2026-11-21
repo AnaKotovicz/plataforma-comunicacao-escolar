@@ -15,7 +15,6 @@ import {
   Eye,
   EyeOff,
   AlertCircle,
-  KeyRound,
 } from "lucide-react";
 import { useRole, Role } from "@/context/RoleContext";
 
@@ -42,21 +41,21 @@ const ROLE_CONFIGS: Record<Role, RoleConfig> = {
     badgeLabel: "Acesso como Aluno",
     icon: GraduationCap,
     inputLabel: "E-mail ou Matrícula",
-    inputPlaceholder: "aluno@riseup.com ou matrícula",
+    inputPlaceholder: "Seu email",
   },
   PROFESSOR: {
     role: "PROFESSOR",
-    badgeLabel: "Carlos Mendes • Professor de Física",
+    badgeLabel: "Acesso como professor",
     icon: BookOpen,
     inputLabel: "E-mail Institucional",
-    inputPlaceholder: "prof@riseup.com ou matrícula",
+    inputPlaceholder: "Seu email",
   },
   PAI: {
     role: "PAI",
     badgeLabel: "Acesso como Pai / Responsável",
     icon: ShieldCheck,
     inputLabel: "E-mail ou CPF",
-    inputPlaceholder: "pai@riseup.com ou CPF",
+    inputPlaceholder: "Seu email",
   },
 };
 
@@ -79,12 +78,6 @@ function LoginForm() {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
-
-  const handleFillMock = () => {
-    setEmail(mockCred.email);
-    setPassword(mockCred.pass);
-    setErrorMessage("");
-  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -224,27 +217,6 @@ function LoginForm() {
               </button>
             </div>
           </form>
-
-          {/* Caixa de Ajuda / Preenchimento Rápido com Credenciais Mock */}
-          <div className="p-3.5 bg-slate-50 border border-slate-200/80 rounded-2xl space-y-2">
-            <div className="flex items-center justify-between text-xs">
-              <span className="font-bold text-slate-700 flex items-center gap-1.5">
-                <KeyRound className="w-3.5 h-3.5 text-brand" />
-                Credenciais de Teste ({config.badgeLabel}):
-              </span>
-              <button
-                type="button"
-                onClick={handleFillMock}
-                className="text-[11px] font-semibold text-brand hover:underline cursor-pointer"
-              >
-                Preencher
-              </button>
-            </div>
-            <div className="text-[11px] text-slate-600 font-mono bg-white p-2 rounded-xl border border-slate-200/60 flex items-center justify-between">
-              <span>{mockCred.email}</span>
-              <span className="text-slate-400 font-sans">senha: <strong>{mockCred.pass}</strong></span>
-            </div>
-          </div>
 
         </div>
 

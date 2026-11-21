@@ -14,11 +14,13 @@ interface NovaPerguntaModalProps {
 const MATERIAS = [
   "Matemática",
   "Física",
-  "Biologia",
-  "Português",
   "Química",
+  "Biologia",
   "História",
-  "Geral",
+  "Geografia",
+  "Português",
+  "Filosofia",
+  "Sociologia",
 ];
 
 export function NovaPerguntaModal({

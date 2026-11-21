@@ -222,86 +222,90 @@ export function TopNavbar() {
           </div>
 
           {/* ============================================================== */}
-          {/* LADO DIREITO: Busca, Notificações e Perfil                     */}
+          {/* CENTRO: Barra de Busca Global (Desktop / Tablet >= md)         */}
           {/* ============================================================== */}
-          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
-            
-            {/* Campo de Busca (Desktop) */}
-            <div ref={searchContainerRef} className="relative hidden lg:block w-64 xl:w-72">
-              <div
-                className={`relative flex items-center bg-surface-subtle border rounded-xl transition-all duration-150 ${
-                  isSearchFocused
-                    ? "bg-surface-card border-brand ring-1 ring-brand"
-                    : "border-surface-border hover:border-content-disabled"
-                }`}
-              >
-                <Search className="w-4 h-4 text-content-disabled ml-3 shrink-0" />
-                <input
-                  ref={searchInputRef}
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  onFocus={() => setIsSearchFocused(true)}
-                  placeholder="Buscar fóruns, aulas, pessoas..."
-                  className="w-full pl-2.5 pr-12 py-2 text-xs bg-transparent border-0 focus:outline-none text-content-primary placeholder:text-content-disabled"
-                />
+          <div
+            ref={searchContainerRef}
+            className="relative hidden md:block flex-1 max-w-2xl mx-6 lg:mx-10"
+          >
+            <div
+              className={`w-full relative flex items-center bg-surface-subtle border rounded-xl transition-all duration-150 ${
+                isSearchFocused
+                  ? "bg-surface-card border-brand ring-1 ring-brand"
+                  : "border-surface-border hover:border-content-disabled"
+              }`}
+            >
+              <Search className="w-4 h-4 text-content-disabled ml-3.5 shrink-0" />
+              <input
+                ref={searchInputRef}
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                onFocus={() => setIsSearchFocused(true)}
+                placeholder="Buscar fóruns, aulas, pessoas..."
+                className="w-full pl-2.5 pr-12 py-2 text-xs bg-transparent border-0 focus:outline-none text-content-primary placeholder:text-content-disabled"
+              />
 
-                {searchQuery ? (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSearchQuery("");
-                      searchInputRef.current?.focus();
-                    }}
-                    className="mr-2 p-0.5 text-content-disabled hover:text-content-secondary transition-colors"
-                  >
-                    <X className="w-3.5 h-3.5" />
-                  </button>
-                ) : (
-                  <kbd className="mr-2.5 text-[10px] font-medium text-content-disabled bg-surface-card border border-surface-border px-1.5 py-0.5 rounded shadow-card pointer-events-none">
-                    P
-                  </kbd>
-                )}
-              </div>
-
-              {/* Popover de Sugestões de Busca */}
-              {isSearchFocused && (
-                <div className="absolute top-full left-0 right-0 mt-2 bg-surface-card rounded-xl shadow-floating border border-surface-border p-2 z-50">
-                  <div className="text-[10px] font-semibold text-content-disabled uppercase tracking-wider px-2 py-1">
-                    Atalhos de Busca
-                  </div>
-                  <div className="space-y-0.5">
-                    {[
-                      { label: "Física Geral • 3º Ano", cat: "Disciplina" },
-                      { label: "Carlos Mendes", cat: "Docente" },
-                      { label: "Avisos da Coordenação", cat: "Mural" },
-                    ].map((item, idx) => (
-                      <button
-                        key={idx}
-                        type="button"
-                        onMouseDown={() => {
-                          setSearchQuery(item.label);
-                          setIsSearchFocused(false);
-                        }}
-                        className="w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-xs text-content-primary hover:bg-surface-subtle transition-colors text-left"
-                      >
-                        <span className="font-medium truncate">{item.label}</span>
-                        <span className="text-[10px] text-content-disabled shrink-0 ml-2">
-                          {item.cat}
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
+              {searchQuery ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchQuery("");
+                    searchInputRef.current?.focus();
+                  }}
+                  className="mr-2.5 p-0.5 text-content-disabled hover:text-content-secondary transition-colors shrink-0"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              ) : (
+                <kbd className="mr-3 text-[10px] font-medium text-content-disabled bg-surface-card border border-surface-border px-1.5 py-0.5 rounded shadow-card pointer-events-none shrink-0">
+                  P
+                </kbd>
               )}
             </div>
 
-            {/* Botão de Busca (Mobile / Tablet) */}
+            {/* Popover de Sugestões de Busca */}
+            {isSearchFocused && (
+              <div className="absolute top-full left-0 right-0 mt-2 bg-surface-card rounded-xl shadow-floating border border-surface-border p-2 z-50">
+                <div className="text-[10px] font-semibold text-content-disabled uppercase tracking-wider px-2 py-1">
+                  Atalhos de Busca
+                </div>
+                <div className="space-y-0.5">
+                  {[
+                    { label: "Física Geral • 3º Ano", cat: "Disciplina" },
+                    { label: "Carlos Mendes", cat: "Docente" },
+                    { label: "Avisos da Coordenação", cat: "Mural" },
+                  ].map((item, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      onMouseDown={() => {
+                        setSearchQuery(item.label);
+                        setIsSearchFocused(false);
+                      }}
+                      className="w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-xs text-content-primary hover:bg-surface-subtle transition-colors text-left"
+                    >
+                      <span className="font-medium truncate">{item.label}</span>
+                      <span className="text-[10px] text-content-disabled shrink-0 ml-2">
+                        {item.cat}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* ============================================================== */}
+          {/* LADO DIREITO: Busca Mobile, Notificações e Perfil              */}
+          {/* ============================================================== */}
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+            {/* Botão de Busca (Mobile < md) */}
             <button
               type="button"
               onClick={() => setIsMobileSearchOpen(!isMobileSearchOpen)}
               aria-label="Abrir pesquisa"
-              className="lg:hidden p-2 text-content-secondary hover:text-content-primary hover:bg-surface-subtle rounded-xl border border-transparent hover:border-surface-border transition-colors"
+              className="md:hidden p-2 text-content-secondary hover:text-content-primary hover:bg-surface-subtle rounded-xl border border-transparent hover:border-surface-border transition-colors"
             >
               <Search className="w-4 h-4" />
             </button>
@@ -515,7 +519,7 @@ export function TopNavbar() {
         {/* BARRA DE PESQUISA MOBILE (EXPANSÍVEL)                          */}
         {/* ============================================================== */}
         {isMobileSearchOpen && (
-          <div className="lg:hidden py-2.5 border-t border-surface-border">
+          <div className="md:hidden py-2.5 border-t border-surface-border">
             <div className="relative flex items-center bg-surface-subtle border border-surface-border rounded-xl px-3 py-1.5 focus-within:border-brand focus-within:ring-1 focus-within:ring-brand">
               <Search className="w-4 h-4 text-content-disabled mr-2 shrink-0" />
               <input
