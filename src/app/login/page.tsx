@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, Suspense } from "react";
+import React, { useState, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import {
@@ -15,16 +15,43 @@ import {
   Eye,
   EyeOff,
   AlertCircle,
+  KeyRound,
 } from "lucide-react";
 import { useRole, Role } from "@/context/RoleContext";
 
 // =========================================================================
-// MOCK DE CREDENCIAIS (EDITAR AQUI PARA ALTERAR LOGIN E SENHA)
+// MOCK DE CREDENCIAIS (USUÁRIOS OFICIAIS DO SISTEMA)
 // =========================================================================
-const MOCK_CREDENTIALS: Record<string, { email: string; pass: string }> = {
-  ALUNO: { email: "aluno@riseup.com", pass: "123456" },
-  PROFESSOR: { email: "prof@riseup.com", pass: "123456" },
-  PAI: { email: "pai@riseup.com", pass: "123456" },
+interface DemoCredential {
+  role: Role;
+  label: string;
+  email: string;
+  altEmails: string[];
+  pass: string;
+}
+
+const DEMO_CREDENTIALS: Record<Role, DemoCredential> = {
+  ALUNO: {
+    role: "ALUNO",
+    label: "Aluno (Pedro Marques)",
+    email: "pedro.marques@cepi.edu.br",
+    altEmails: ["aluno@riseup.com", "pedro.marques@cepidit.edu.br"],
+    pass: "123456",
+  },
+  PROFESSOR: {
+    role: "PROFESSOR",
+    label: "Professor (Carlos Mendes)",
+    email: "carlos.mendes@cepidit.edu.br",
+    altEmails: ["prof@riseup.com", "carlos.mendes@cepi.edu.br"],
+    pass: "123456",
+  },
+  PAI: {
+    role: "PAI",
+    label: "Pai / Responsável (Roberto Marques)",
+    email: "roberto.marques@cepi.edu.br",
+    altEmails: ["pai@riseup.com", "roberto.marques@cepidit.edu.br"],
+    pass: "123456",
+  },
 };
 
 interface RoleConfig {
@@ -65,34 +92,58 @@ function LoginForm() {
   const { login } = useRole();
 
   const roleParam = searchParams.get("role")?.toUpperCase();
-  const activeRole: Role =
+  const initialRole: Role =
     roleParam === "PROFESSOR" || roleParam === "PAI" || roleParam === "ALUNO"
       ? roleParam
       : "ALUNO";
 
-  const config = ROLE_CONFIGS[activeRole];
-  const Icon = config.icon;
-  const mockCred = MOCK_CREDENTIALS[activeRole] || { email: "", pass: "" };
-
+  const [activeRole, setActiveRole] = useState<Role>(initialRole);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
 
+  useEffect(() => {
+    if (
+      roleParam === "PROFESSOR" ||
+      roleParam === "PAI" ||
+      roleParam === "ALUNO"
+    ) {
+      setActiveRole(roleParam);
+      setEmail("");
+      setPassword("");
+      setErrorMessage("");
+    }
+  }, [roleParam]);
+
+  const config = ROLE_CONFIGS[activeRole];
+  const Icon = config.icon;
+  const activeCred = DEMO_CREDENTIALS[activeRole];
+
+  const handleFillCredential = () => {
+    setEmail(activeCred.email);
+    setPassword(activeCred.pass);
+    setErrorMessage("");
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMessage("");
 
-    const isValid =
-      email.trim().toLowerCase() === mockCred.email.toLowerCase() &&
-      password === mockCred.pass;
+    const inputEmail = email.trim().toLowerCase();
 
-    if (isValid) {
+    // Valida estritamente a credencial do perfil selecionado (activeRole)
+    const isValidForSelectedRole =
+      (activeCred.email.toLowerCase() === inputEmail ||
+        activeCred.altEmails.some((alt) => alt.toLowerCase() === inputEmail)) &&
+      password === activeCred.pass;
+
+    if (isValidForSelectedRole) {
       login(activeRole);
       router.push("/");
     } else {
       setErrorMessage(
-        "E-mail ou senha inválidos. Tente utilizar as credenciais de teste"
+        `Credenciais inválidas para ${config.badgeLabel}. Utilize a credencial de demonstração abaixo.`
       );
     }
   };
@@ -105,6 +156,11 @@ function LoginForm() {
         <div className="flex items-center justify-between">
           <Link
             href="/selecionar-perfil"
+            onClick={() => {
+              setEmail("");
+              setPassword("");
+              setErrorMessage("");
+            }}
             className="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 hover:text-slate-900 transition-colors py-1.5 px-3 rounded-xl bg-white border border-slate-200 shadow-xs hover:bg-slate-50"
           >
             <ArrowLeft className="w-4 h-4" />
@@ -217,6 +273,44 @@ function LoginForm() {
               </button>
             </div>
           </form>
+
+          {/* Card de Credenciais de Acesso (Exclusivo do Perfil Selecionado) */}
+          <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 text-xs text-slate-700 space-y-2.5">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5 font-bold text-slate-800">
+                <KeyRound className="w-4 h-4 text-brand shrink-0" />
+                <span>Credenciais de Acesso (Modo Demonstração)</span>
+              </div>
+              <button
+                type="button"
+                onClick={handleFillCredential}
+                className="text-[11px] font-bold text-brand hover:underline shrink-0 cursor-pointer"
+              >
+                Preencher
+              </button>
+            </div>
+
+            <div
+              role="button"
+              tabIndex={0}
+              onClick={handleFillCredential}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  handleFillCredential();
+                }
+              }}
+              className="rounded-lg bg-white/90 border border-emerald-200/80 hover:border-emerald-400 hover:bg-white p-2.5 transition-colors cursor-pointer space-y-1"
+            >
+              <p className="font-bold text-slate-800">{activeCred.label}</p>
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] text-slate-600">
+                <span className="font-mono break-all">{activeCred.email}</span>
+                <span className="font-sans shrink-0">
+                  Senha: <strong className="text-slate-800">{activeCred.pass}</strong>
+                </span>
+              </div>
+            </div>
+          </div>
 
         </div>
 

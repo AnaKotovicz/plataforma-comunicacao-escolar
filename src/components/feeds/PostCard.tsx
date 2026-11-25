@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useState, useRef } from "react";
+import Link from "next/link";
+import { getPerfilHref } from "@/mocks/perfisPublicosMock";
 import {
   ThumbsUp,
   MessageSquare,
@@ -162,14 +164,22 @@ export function PostCard({
       {/* Header do Post */}
       <div className="flex items-start justify-between gap-2.5 sm:gap-3">
         <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
-          <div className="w-10 h-10 rounded-xl bg-brand-soft text-brand-dark border border-brand/20 flex items-center justify-center font-bold text-xs shrink-0 shadow-xs">
+          <Link
+            href={getPerfilHref(post.autor, currentUser.nome)}
+            onClick={(e) => e.stopPropagation()}
+            className="w-10 h-10 rounded-xl bg-brand-soft text-brand-dark border border-brand/20 flex items-center justify-center font-bold text-xs shrink-0 shadow-xs hover:ring-2 hover:ring-brand/40 transition-all"
+          >
             {post.avatarText || post.autor.charAt(0)}
-          </div>
+          </Link>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-              <h4 className="text-xs font-bold text-content-primary break-words">
+              <Link
+                href={getPerfilHref(post.autor, currentUser.nome)}
+                onClick={(e) => e.stopPropagation()}
+                className="text-xs font-bold text-content-primary hover:underline hover:text-emerald-600 transition-colors break-words"
+              >
                 {post.autor}
-              </h4>
+              </Link>
               <span className="text-[10px] font-semibold text-content-secondary bg-surface-subtle px-1.5 py-0.5 rounded border border-surface-border shrink-0">
                 {post.papel}
               </span>
@@ -471,12 +481,20 @@ export function PostCard({
                   {/* Linha superior: Autor + Classificação do Comentário + Tempo */}
                   <div className="flex flex-wrap items-start justify-between gap-2 mb-1.5">
                     <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 min-w-0 flex-1">
-                      <div className="w-6 h-6 rounded-lg bg-surface-card border border-surface-border flex items-center justify-center text-[10px] font-bold text-content-secondary shrink-0">
+                      <Link
+                        href={getPerfilHref(c.autor, currentUser.nome)}
+                        onClick={(e) => e.stopPropagation()}
+                        className="w-6 h-6 rounded-lg bg-surface-card border border-surface-border flex items-center justify-center text-[10px] font-bold text-content-secondary shrink-0 hover:border-brand hover:text-brand transition-colors"
+                      >
                         {c.avatarText || c.autor.charAt(0)}
-                      </div>
-                      <span className="text-xs font-bold text-content-primary break-words">
+                      </Link>
+                      <Link
+                        href={getPerfilHref(c.autor, currentUser.nome)}
+                        onClick={(e) => e.stopPropagation()}
+                        className="text-xs font-bold text-content-primary hover:underline hover:text-emerald-600 transition-colors break-words"
+                      >
                         {c.autor}
-                      </span>
+                      </Link>
                       <span className="text-[10px] text-content-secondary font-medium">
                         ({c.papel})
                       </span>

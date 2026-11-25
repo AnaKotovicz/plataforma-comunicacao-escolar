@@ -91,7 +91,7 @@ export const MOCK_DUVIDAS: Duvida[] = [
     temRespostaAceita: false,
     tags: ["Física", "2º Ano", "Gráficos"],
     disciplina: "Física",
-    autor: "Lucas Fernandes",
+    autor: "Willian Ribeiro",
     tempo: "5h",
     visualizacoes: 18,
     respostas: [
@@ -197,7 +197,7 @@ export const MOCK_DUVIDAS: Duvida[] = [
   },
 ];
 
-const DUVIDAS_STORAGE_KEY = "cepidit_duvidas_state_v2";
+const DUVIDAS_STORAGE_KEY = "cepidit_duvidas_state_v3";
 
 export function loadDuvidasState(): Duvida[] {
   if (typeof window === "undefined") return MOCK_DUVIDAS;

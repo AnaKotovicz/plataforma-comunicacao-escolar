@@ -54,8 +54,9 @@ const INITIAL_ALUNO_POSTS: Post[] = [
   },
   {
     id: "2",
-    autor: "Pedro Marques",
+    autor: "Willian Ribeiro",
     papel: "Aluno",
+    avatarText: "WR",
     tempo: "há 1h",
     tipo: "Dúvida",
     turma: "3º Ano B",
