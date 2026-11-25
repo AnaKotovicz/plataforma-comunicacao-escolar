@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { Plus, X } from "lucide-react";
+import Link from "next/link";
+import { Plus, X, Compass } from "lucide-react";
 import { useRole } from "@/context/RoleContext";
 import { ComunidadeCard } from "@/components/comunidades/ComunidadeCard";
 import {
@@ -12,6 +13,8 @@ import {
   VISAO_PAIS_DEPENDENTES,
   getCustomComunidades,
   saveCustomComunidade,
+  getJoinedExplorarComunidades,
+  getLeftComunidadeIds,
 } from "@/mocks/comunidadesMock";
 
 const BANNER_OPTIONS = [
@@ -41,6 +44,8 @@ export default function ComunidadesPage() {
   const { role } = useRole();
 
   const [customList, setCustomList] = useState<ComunidadeItem[]>([]);
+  const [joinedExplorar, setJoinedExplorar] = useState<ComunidadeItem[]>([]);
+  const [leftIds, setLeftIds] = useState<string[]>([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [novoTitulo, setNovoTitulo] = useState("");
   const [novaCategoria, setNovaCategoria] =
@@ -50,12 +55,25 @@ export default function ComunidadesPage() {
 
   useEffect(() => {
     setCustomList(getCustomComunidades());
+    setJoinedExplorar(getJoinedExplorarComunidades());
+    setLeftIds(getLeftComunidadeIds());
   }, []);
+
+  useEffect(() => {
+    if (role !== "PROFESSOR" && novaCategoria === "Turma") {
+      setNovaCategoria("Temática");
+    }
+  }, [role, novaCategoria]);
 
   const handleCreateComunidade = (e: React.FormEvent) => {
     e.preventDefault();
     const tituloLimpo = novoTitulo.trim();
     if (!tituloLimpo) return;
+
+    const categoriaFinal: CategoriaComunidade =
+      role !== "PROFESSOR" && novaCategoria === "Turma"
+        ? "Temática"
+        : novaCategoria;
 
     const slug = tituloLimpo
       .toLowerCase()
@@ -71,12 +89,36 @@ export default function ComunidadesPage() {
       id: `${slug || "comunidade"}-${Date.now()}`,
       titulo: tituloLimpo,
       membros: 1,
-      categoria: novaCategoria,
+      membrosCount: 1,
+      categoria: categoriaFinal,
       bannerClass: novoBanner,
       descricao:
         novaDescricao.trim() ||
         `Espaço colaborativo da comunidade ${tituloLimpo} no CEPI.`,
       responsavel: autorAtual,
+      criadorNome: autorAtual,
+      isCriador: true,
+      statusMembro: "MEMBRO",
+      isAdmin: true,
+      solicitacoesPendentes:
+        categoriaFinal === "Panela"
+          ? [
+              {
+                id: `sol-${Date.now()}-1`,
+                nome: "Lucas Fernandes",
+                iniciais: "LF",
+                turma: "2º Ano B • Ensino Médio",
+                data: "há 10 min",
+              },
+              {
+                id: `sol-${Date.now()}-2`,
+                nome: "Mariana Costa",
+                iniciais: "MC",
+                turma: "2º Ano B • Ensino Médio",
+                data: "há 35 min",
+              },
+            ]
+          : undefined,
       posts: [
         {
           id: `post-${Date.now()}`,
@@ -173,14 +215,20 @@ export default function ComunidadesPage() {
     ...customList.filter((c) => c.categoria === "Turma"),
   ];
   const professorTematicas = [
-    ...VISAO_PROFESSOR_SECOES.tematicas,
+    ...VISAO_PROFESSOR_SECOES.tematicas.filter((c) => !leftIds.includes(c.id)),
+    ...joinedExplorar,
     ...customList.filter((c) => c.categoria !== "Turma"),
   ];
 
   const alunoMinhaTurma = VISAO_ALUNO_SECOES.minhaTurma;
-  const alunoTematicas = VISAO_ALUNO_SECOES.tematicas;
+  const alunoTematicas = [
+    ...VISAO_ALUNO_SECOES.tematicas.filter((c) => !leftIds.includes(c.id)),
+    ...joinedExplorar,
+  ];
   const alunoMinhasComunidades = [
-    ...VISAO_ALUNO_SECOES.minhasComunidades,
+    ...VISAO_ALUNO_SECOES.minhasComunidades.filter(
+      (c) => !leftIds.includes(c.id)
+    ),
     ...customList,
   ];
 
@@ -196,14 +244,29 @@ export default function ComunidadesPage() {
             <div className="h-0.5 w-48 bg-slate-400 mt-1.5 rounded-full" />
           </div>
 
-          <button
-            type="button"
-            onClick={() => setIsModalOpen(true)}
-            className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full border border-emerald-500 text-emerald-600 hover:bg-emerald-50 font-semibold text-xs sm:text-sm transition-colors cursor-pointer"
-          >
-            <Plus className="w-4 h-4 stroke-[2.4]" />
-            <span>Criar comunidade</span>
-          </button>
+          <div className="flex items-center gap-2.5">
+            <Link
+              href="/comunidades/explorar"
+              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 hover:text-slate-900 font-semibold text-xs sm:text-sm transition-colors"
+            >
+              <Compass className="w-4 h-4 text-brand" />
+              <span>Explorar</span>
+            </Link>
+
+            <button
+              type="button"
+              onClick={() => {
+                if (role !== "PROFESSOR" && novaCategoria === "Turma") {
+                  setNovaCategoria("Temática");
+                }
+                setIsModalOpen(true);
+              }}
+              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full border border-emerald-500 text-emerald-600 hover:bg-emerald-50 font-semibold text-xs sm:text-sm transition-colors cursor-pointer"
+            >
+              <Plus className="w-4 h-4 stroke-[2.4]" />
+              <span>Criar comunidade</span>
+            </button>
+          </div>
         </div>
 
         {isProfessor ? (
@@ -227,10 +290,10 @@ export default function ComunidadesPage() {
               </div>
             </section>
 
-            {/* Seção 2 Professor: COMUNIDADES TEMÁTICAS */}
+            {/* Seção 2 Professor: COMUNIDADES AFINS */}
             <section>
-              <h2 className="border-l-4 border-slate-400 pl-2.5 text-xs font-bold tracking-wider text-slate-500 uppercase mb-4">
-                COMUNIDADES TEMÁTICAS
+              <h2 className="border-l-4 border-brand pl-2.5 text-xs font-bold tracking-wider text-slate-800 uppercase mb-4">
+                COMUNIDADES AFINS
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {professorTematicas.map((com) => (
@@ -267,10 +330,10 @@ export default function ComunidadesPage() {
               </div>
             </section>
 
-            {/* Seção 2 Aluno: COMUNIDADES TEMÁTICAS */}
+            {/* Seção 2 Aluno: COMUNIDADES AFINS */}
             <section>
               <h2 className="border-l-4 border-brand pl-2.5 text-xs font-bold tracking-wider text-slate-800 uppercase mb-4">
-                COMUNIDADES TEMÁTICAS
+                COMUNIDADES AFINS
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
                 {alunoTematicas.map((com) => (
@@ -351,23 +414,29 @@ export default function ComunidadesPage() {
                 <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                   Categoria
                 </label>
-                <div className="grid grid-cols-3 gap-2">
-                  {(["Turma", "Temática", "Panela"] as CategoriaComunidade[]).map(
-                    (cat) => (
-                      <button
-                        key={cat}
-                        type="button"
-                        onClick={() => setNovaCategoria(cat)}
-                        className={`py-2 px-3 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
-                          novaCategoria === cat
-                            ? "border-brand bg-brand-soft text-brand"
-                            : "border-slate-200 text-slate-600 hover:bg-slate-50"
-                        }`}
-                      >
-                        {cat}
-                      </button>
-                    )
-                  )}
+                <div
+                  className={`grid gap-2 ${
+                    isProfessor ? "grid-cols-3" : "grid-cols-2"
+                  }`}
+                >
+                  {(
+                    (isProfessor
+                      ? ["Turma", "Temática", "Panela"]
+                      : ["Temática", "Panela"]) as CategoriaComunidade[]
+                  ).map((cat) => (
+                    <button
+                      key={cat}
+                      type="button"
+                      onClick={() => setNovaCategoria(cat)}
+                      className={`py-2 px-3 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
+                        novaCategoria === cat
+                          ? "border-brand bg-brand-soft text-brand"
+                          : "border-slate-200 text-slate-600 hover:bg-slate-50"
+                      }`}
+                    >
+                      {cat}
+                    </button>
+                  ))}
                 </div>
               </div>
 

@@ -39,3 +39,9 @@
   --shadow-floating: 0 6px 24px rgba(0, 0, 0, 0.12);
   --shadow-modal: 0 24px 72px rgba(0, 0, 0, 0.24);
 }
+
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100%;
+}

@@ -1,5 +1,15 @@
 export type CategoriaComunidade = "Turma" | "Temática" | "Panela";
 
+export type StatusMembroComunidade = "NAO_MEMBRO" | "PENDENTE" | "MEMBRO";
+
+export interface SolicitacaoPendente {
+  id: string;
+  nome: string;
+  iniciais: string;
+  turma: string;
+  data: string;
+}
+
 export interface ComunidadeAnexo {
   name: string;
   size: string;
@@ -24,11 +34,17 @@ export interface ComunidadeItem {
   id: string;
   titulo: string;
   membros: number;
+  membrosCount?: number;
   categoria: CategoriaComunidade;
   bannerClass: string;
   novosPosts?: number;
   descricao?: string;
   responsavel?: string;
+  criadorNome?: string;
+  isCriador?: boolean;
+  statusMembro?: StatusMembroComunidade;
+  isAdmin?: boolean;
+  solicitacoesPendentes?: SolicitacaoPendente[];
   posts?: ComunidadePost[];
 }
 
@@ -666,11 +682,16 @@ export const COMUNIDADES_CATALOGO: Record<string, ComunidadeItem> = {
     id: "projetos-interdisciplinares",
     titulo: "Projetos interdisciplinares",
     membros: 58,
-    categoria: "Temática",
+    membrosCount: 58,
+    categoria: "Panela",
     bannerClass: "bg-gradient-to-br from-amber-100 via-orange-100 to-amber-200",
     descricao:
       "Integração entre Ciências da Natureza, Matemática, Humanidades e Linguagens para projetos aplicados à comunidade escolar.",
     responsavel: "Comitê de Projetos CEPI",
+    criadorNome: "Comitê de Projetos CEPI",
+    isCriador: false,
+    statusMembro: "MEMBRO",
+    isAdmin: false,
     posts: [
       {
         id: "pi-1",
@@ -690,11 +711,31 @@ export const COMUNIDADES_CATALOGO: Record<string, ComunidadeItem> = {
     id: "exemplo-3",
     titulo: "Exemplo 3",
     membros: 16,
-    categoria: "Temática",
+    membrosCount: 16,
+    categoria: "Panela",
     bannerClass: "bg-gradient-to-br from-violet-100 via-purple-100 to-indigo-200",
     descricao:
-      "Comunidade criada pelos estudantes para compartilhamento de resumos colaborativos, mapas mentais e grupos de monitoria.",
+      "Panela criada pelos estudantes para compartilhamento de resumos colaborativos, mapas mentais e grupos de monitoria.",
     responsavel: "Pedro Marques",
+    criadorNome: "Pedro Marques",
+    isCriador: false,
+    statusMembro: "MEMBRO",
+    solicitacoesPendentes: [
+      {
+        id: "sol-ex3-1",
+        nome: "Lucas Fernandes",
+        iniciais: "LF",
+        turma: "2º Ano B • Ensino Médio",
+        data: "há 15 min",
+      },
+      {
+        id: "sol-ex3-2",
+        nome: "Beatriz Santos",
+        iniciais: "BS",
+        turma: "2º Ano B • Ensino Médio",
+        data: "há 1 hora",
+      },
+    ],
     posts: [
       {
         id: "ex3-1",
@@ -706,6 +747,202 @@ export const COMUNIDADES_CATALOGO: Record<string, ComunidadeItem> = {
           "Bem-vindos à comunidade! Usem este espaço para organizar nossos grupos de estudo e compartilhar mapas mentais das matérias.",
         curtidas: 12,
         respostas: 3,
+        fixado: true,
+      },
+    ],
+  },
+  "clube-astronomia-cepi": {
+    id: "clube-astronomia-cepi",
+    titulo: "Clube de Astronomia CEPI",
+    membros: 41,
+    membrosCount: 41,
+    categoria: "Temática",
+    bannerClass: "bg-gradient-to-br from-indigo-100 via-blue-100 to-cyan-200",
+    descricao:
+      "Observação astronômica, astrofísica básica, preparação para a OBA (Olimpíada Brasileira de Astronomia) e sessões de telescópio.",
+    responsavel: "Carlos Mendes",
+    criadorNome: "Carlos Mendes",
+    statusMembro: "NAO_MEMBRO",
+    posts: [
+      {
+        id: "astro-1",
+        autor: "Carlos Mendes",
+        cargo: "Professor",
+        iniciais: "CM",
+        tempo: "há 3 horas",
+        conteudo:
+          "Nesta sexta-feira teremos sessão de observação lunar e de Júpiter no pátio superior às 18h30. Todos os membros estão convidados!",
+        curtidas: 27,
+        respostas: 6,
+        fixado: true,
+      },
+    ],
+  },
+  "obmep-cepi": {
+    id: "obmep-cepi",
+    titulo: "Olimpíada Brasileira de Matemática — OBMEP",
+    membros: 84,
+    membrosCount: 84,
+    categoria: "Temática",
+    bannerClass: "bg-gradient-to-br from-emerald-100 via-teal-100 to-sky-200",
+    descricao:
+      "Resolução de provas anteriores da OBMEP, desafios de raciocínio lógico, combinatória e treinamentos semanais abertos.",
+    responsavel: "Profª. Helena Costa",
+    criadorNome: "Profª. Helena Costa",
+    statusMembro: "NAO_MEMBRO",
+    posts: [
+      {
+        id: "obmep-1",
+        autor: "Profª. Helena Costa",
+        cargo: "Professor",
+        iniciais: "HC",
+        tempo: "ontem",
+        conteudo:
+          "Simulado preparatório para a 2ª Fase da OBMEP liberado! Postem suas demonstrações nos comentários.",
+        curtidas: 35,
+        respostas: 9,
+        fixado: true,
+      },
+    ],
+  },
+  "clube-livro-redacao": {
+    id: "clube-livro-redacao",
+    titulo: "Clube do Livro & Redação",
+    membros: 63,
+    membrosCount: 63,
+    categoria: "Temática",
+    bannerClass: "bg-gradient-to-br from-rose-100 via-pink-100 to-amber-200",
+    descricao:
+      "Leituras mensais de obras clássicas e contemporâneas, debates literários e banco colaborativo de repertórios para redação.",
+    responsavel: "Prof. Marcos Vinícius",
+    criadorNome: "Prof. Marcos Vinícius",
+    statusMembro: "NAO_MEMBRO",
+    posts: [
+      {
+        id: "clr-1",
+        autor: "Prof. Marcos Vinícius",
+        cargo: "Professor",
+        iniciais: "MV",
+        tempo: "há 1 dia",
+        conteudo:
+          "A leitura escolhida para este mês é 'Vidas Secas', de Graciliano Ramos. Nosso primeiro encontro de debate será na próxima quarta!",
+        curtidas: 29,
+        respostas: 7,
+        fixado: true,
+      },
+    ],
+  },
+  "grupo-fisica-avancada": {
+    id: "grupo-fisica-avancada",
+    titulo: "Grupo de Estudos Física Avançada",
+    membros: 14,
+    membrosCount: 14,
+    categoria: "Panela",
+    bannerClass: "bg-gradient-to-br from-amber-100 via-orange-100 to-yellow-200",
+    descricao:
+      "Panela focada em resolução de problemas de nível ITA/IME e Olimpíada Brasileira de Física (OBF). Entrada mediante aprovação.",
+    responsavel: "Carlos Mendes",
+    criadorNome: "Carlos Mendes",
+    statusMembro: "NAO_MEMBRO",
+    isAdmin: true,
+    solicitacoesPendentes: [
+      {
+        id: "sol-gfa-1",
+        nome: "Pedro Henrique",
+        iniciais: "PH",
+        turma: "3º Ano A • Ensino Médio",
+        data: "há 40 min",
+      },
+      {
+        id: "sol-gfa-2",
+        nome: "Ana Beatriz",
+        iniciais: "AB",
+        turma: "2º Ano B • Ensino Médio",
+        data: "há 3 horas",
+      },
+    ],
+    posts: [
+      {
+        id: "gfa-1",
+        autor: "Carlos Mendes",
+        cargo: "Professor",
+        iniciais: "CM",
+        tempo: "há 5 horas",
+        conteudo:
+          "Lista especial de Mecânica com Cálculo Diferencial postada para os integrantes da equipe olímpica.",
+        curtidas: 14,
+        respostas: 5,
+        fixado: true,
+      },
+    ],
+  },
+  "equipe-robotica-torneio": {
+    id: "equipe-robotica-torneio",
+    titulo: "Equipe Robótica Torneio Regional",
+    membros: 12,
+    membrosCount: 12,
+    categoria: "Panela",
+    bannerClass: "bg-gradient-to-br from-orange-100 via-amber-100 to-red-200",
+    descricao:
+      "Grupo fechado dos competidores titulares e suplentes da equipe de robótica autônoma do CEPI para o Torneio Regional.",
+    responsavel: "Prof. Daniel Azevedo",
+    criadorNome: "Prof. Daniel Azevedo",
+    statusMembro: "NAO_MEMBRO",
+    posts: [
+      {
+        id: "ert-1",
+        autor: "Prof. Daniel Azevedo",
+        cargo: "Professor",
+        iniciais: "DA",
+        tempo: "ontem",
+        conteudo:
+          "Calibração dos sensores PID agendada para amanhã às 15h na bancada 3.",
+        curtidas: 11,
+        respostas: 4,
+        fixado: true,
+      },
+    ],
+  },
+  "panela-2b-resumos": {
+    id: "panela-2b-resumos",
+    titulo: "Panela do 2º B — Resumos",
+    membros: 19,
+    membrosCount: 19,
+    categoria: "Panela",
+    bannerClass: "bg-gradient-to-br from-amber-100 via-yellow-100 to-orange-200",
+    descricao:
+      "Panela privada dos alunos do 2º Ano B para divisão de resumos semanais, flashcards e revisão de véspera de prova.",
+    responsavel: "Pedro Marques",
+    criadorNome: "Pedro Marques",
+    statusMembro: "NAO_MEMBRO",
+    isAdmin: true,
+    solicitacoesPendentes: [
+      {
+        id: "sol-p2b-1",
+        nome: "Carla Souza",
+        iniciais: "CS",
+        turma: "2º Ano B • Ensino Médio",
+        data: "há 20 min",
+      },
+      {
+        id: "sol-p2b-2",
+        nome: "Lucas Ferreira",
+        iniciais: "LF",
+        turma: "2º Ano B • Ensino Médio",
+        data: "há 1 hora",
+      },
+    ],
+    posts: [
+      {
+        id: "p2br-1",
+        autor: "Pedro Marques",
+        cargo: "Aluno",
+        iniciais: "PM",
+        tempo: "ontem",
+        conteudo:
+          "Planilha de divisão dos resumos do bimestre atualizada! Cada dupla ficou responsável por uma matéria.",
+        curtidas: 15,
+        respostas: 6,
         fixado: true,
       },
     ],
@@ -870,7 +1107,19 @@ export const VISAO_PAIS_DEPENDENTES: DependenteComunidades[] = [
   },
 ];
 
+export const COMUNIDADES_EXPLORAR: ComunidadeItem[] = [
+  COMUNIDADES_CATALOGO["clube-astronomia-cepi"],
+  COMUNIDADES_CATALOGO["obmep-cepi"],
+  COMUNIDADES_CATALOGO["clube-livro-redacao"],
+  COMUNIDADES_CATALOGO["grupo-fisica-avancada"],
+  COMUNIDADES_CATALOGO["equipe-robotica-torneio"],
+  COMUNIDADES_CATALOGO["panela-2b-resumos"],
+];
+
 const CUSTOM_COMUNIDADES_KEY = "cepidit_custom_comunidades";
+const EXPLORAR_STATUS_KEY = "cepidit_explorar_status_v1";
+const LEFT_COMUNIDADES_KEY = "cepidit_left_comunidades_v1";
+const COMUNIDADES_OVERRIDES_KEY = "cepidit_comunidades_overrides_v1";
 
 export function getCustomComunidades(): ComunidadeItem[] {
   if (typeof window === "undefined") return [];
@@ -895,10 +1144,263 @@ export function saveCustomComunidade(nova: ComunidadeItem): void {
   }
 }
 
-export function getComunidadeById(id: string): ComunidadeItem | undefined {
-  if (COMUNIDADES_CATALOGO[id]) {
-    return COMUNIDADES_CATALOGO[id];
+function getStatusMap(): Record<string, StatusMembroComunidade> {
+  if (typeof window === "undefined") return {};
+  try {
+    const raw = sessionStorage.getItem(EXPLORAR_STATUS_KEY);
+    return raw ? (JSON.parse(raw) as Record<string, StatusMembroComunidade>) : {};
+  } catch {
+    return {};
   }
+}
+
+function saveStatusMap(map: Record<string, StatusMembroComunidade>): void {
+  if (typeof window === "undefined") return;
+  try {
+    sessionStorage.setItem(EXPLORAR_STATUS_KEY, JSON.stringify(map));
+  } catch {
+    // Ignora erro
+  }
+}
+
+export function getLeftComunidadeIds(): string[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = sessionStorage.getItem(LEFT_COMUNIDADES_KEY);
+    return raw ? (JSON.parse(raw) as string[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveLeftComunidadeIds(ids: string[]): void {
+  if (typeof window === "undefined") return;
+  try {
+    sessionStorage.setItem(LEFT_COMUNIDADES_KEY, JSON.stringify(ids));
+  } catch {
+    // Ignora erro
+  }
+}
+
+interface ComunidadeOverride {
+  membros?: number;
+  solicitacoesPendentes?: SolicitacaoPendente[];
+}
+
+function getOverridesMap(): Record<string, ComunidadeOverride> {
+  if (typeof window === "undefined") return {};
+  try {
+    const raw = sessionStorage.getItem(COMUNIDADES_OVERRIDES_KEY);
+    return raw ? (JSON.parse(raw) as Record<string, ComunidadeOverride>) : {};
+  } catch {
+    return {};
+  }
+}
+
+function saveOverridesMap(map: Record<string, ComunidadeOverride>): void {
+  if (typeof window === "undefined") return;
+  try {
+    sessionStorage.setItem(COMUNIDADES_OVERRIDES_KEY, JSON.stringify(map));
+  } catch {
+    // Ignora erro
+  }
+}
+
+export function getExplorarComunidades(): ComunidadeItem[] {
+  const statusMap = getStatusMap();
+  const overrides = getOverridesMap();
+  const custom = getCustomComunidades().filter(
+    (c) => c.categoria === "Temática" || c.categoria === "Panela"
+  );
+
+  const baseList = [...COMUNIDADES_EXPLORAR, ...custom];
+  return baseList.map((item) => {
+    const override = overrides[item.id];
+    const savedStatus = statusMap[item.id];
+    const membros = override?.membros ?? item.membros;
+    return {
+      ...item,
+      membros,
+      membrosCount: membros,
+      statusMembro:
+        savedStatus ??
+        item.statusMembro ??
+        (custom.some((c) => c.id === item.id) ? "MEMBRO" : "NAO_MEMBRO"),
+      solicitacoesPendentes:
+        override?.solicitacoesPendentes ?? item.solicitacoesPendentes,
+    };
+  });
+}
+
+export function getJoinedExplorarComunidades(): ComunidadeItem[] {
+  const statusMap = getStatusMap();
+  const overrides = getOverridesMap();
+  return COMUNIDADES_EXPLORAR.filter(
+    (item) => statusMap[item.id] === "MEMBRO"
+  ).map((item) => {
+    const override = overrides[item.id];
+    const membros = override?.membros ?? item.membros;
+    return {
+      ...item,
+      membros,
+      membrosCount: membros,
+      statusMembro: "MEMBRO",
+    };
+  });
+}
+
+export function joinTematicaComunidade(id: string): void {
+  const statusMap = getStatusMap();
+  statusMap[id] = "MEMBRO";
+  saveStatusMap(statusMap);
+
+  const leftIds = getLeftComunidadeIds().filter((item) => item !== id);
+  saveLeftComunidadeIds(leftIds);
+
+  const base = getComunidadeById(id);
+  if (base) {
+    const overrides = getOverridesMap();
+    const currentMembros = overrides[id]?.membros ?? base.membros;
+    overrides[id] = {
+      ...overrides[id],
+      membros: currentMembros + 1,
+    };
+    saveOverridesMap(overrides);
+  }
+}
+
+export function leaveTematicaComunidade(id: string): void {
+  const statusMap = getStatusMap();
+  statusMap[id] = "NAO_MEMBRO";
+  saveStatusMap(statusMap);
+
+  const leftIds = getLeftComunidadeIds();
+  if (!leftIds.includes(id)) {
+    saveLeftComunidadeIds([...leftIds, id]);
+  }
+
+  const base = getComunidadeById(id);
+  if (base) {
+    const overrides = getOverridesMap();
+    const currentMembros = overrides[id]?.membros ?? base.membros;
+    overrides[id] = {
+      ...overrides[id],
+      membros: Math.max(1, currentMembros - 1),
+    };
+    saveOverridesMap(overrides);
+  }
+}
+
+export function solicitarEntradaPanela(id: string): void {
+  const statusMap = getStatusMap();
+  statusMap[id] = "PENDENTE";
+  saveStatusMap(statusMap);
+}
+
+export function aprovarSolicitacaoPanela(
+  comunidadeId: string,
+  solicitacaoId: string
+): ComunidadeItem | undefined {
+  const atual = getComunidadeById(comunidadeId);
+  if (!atual) return undefined;
+
+  const pendentesAtuais = atual.solicitacoesPendentes ?? [];
+  const novasPendentes = pendentesAtuais.filter((s) => s.id !== solicitacaoId);
+  const novoTotalMembros = atual.membros + 1;
+
+  const overrides = getOverridesMap();
+  overrides[comunidadeId] = {
+    membros: novoTotalMembros,
+    solicitacoesPendentes: novasPendentes,
+  };
+  saveOverridesMap(overrides);
+
+  // Atualiza também caso seja comunidade customizada
   const custom = getCustomComunidades();
-  return custom.find((c) => c.id === id);
+  if (custom.some((c) => c.id === comunidadeId)) {
+    const atualizadas = custom.map((c) =>
+      c.id === comunidadeId
+        ? {
+            ...c,
+            membros: novoTotalMembros,
+            membrosCount: novoTotalMembros,
+            solicitacoesPendentes: novasPendentes,
+          }
+        : c
+    );
+    if (typeof window !== "undefined") {
+      sessionStorage.setItem(
+        CUSTOM_COMUNIDADES_KEY,
+        JSON.stringify(atualizadas)
+      );
+    }
+  }
+
+  return getComunidadeById(comunidadeId);
+}
+
+export function recusarSolicitacaoPanela(
+  comunidadeId: string,
+  solicitacaoId: string
+): ComunidadeItem | undefined {
+  const atual = getComunidadeById(comunidadeId);
+  if (!atual) return undefined;
+
+  const pendentesAtuais = atual.solicitacoesPendentes ?? [];
+  const novasPendentes = pendentesAtuais.filter((s) => s.id !== solicitacaoId);
+
+  const overrides = getOverridesMap();
+  overrides[comunidadeId] = {
+    membros: atual.membros,
+    solicitacoesPendentes: novasPendentes,
+  };
+  saveOverridesMap(overrides);
+
+  const custom = getCustomComunidades();
+  if (custom.some((c) => c.id === comunidadeId)) {
+    const atualizadas = custom.map((c) =>
+      c.id === comunidadeId
+        ? {
+            ...c,
+            solicitacoesPendentes: novasPendentes,
+          }
+        : c
+    );
+    if (typeof window !== "undefined") {
+      sessionStorage.setItem(
+        CUSTOM_COMUNIDADES_KEY,
+        JSON.stringify(atualizadas)
+      );
+    }
+  }
+
+  return getComunidadeById(comunidadeId);
+}
+
+export function getComunidadeById(id: string): ComunidadeItem | undefined {
+  const statusMap = getStatusMap();
+  const overrides = getOverridesMap();
+  const leftIds = getLeftComunidadeIds();
+
+  const base =
+    COMUNIDADES_CATALOGO[id] ??
+    getCustomComunidades().find((c) => c.id === id);
+
+  if (!base) return undefined;
+
+  const override = overrides[id];
+  const membros = override?.membros ?? base.membros;
+  const isDefaultMember =
+    !COMUNIDADES_EXPLORAR.some((e) => e.id === id) && !leftIds.includes(id);
+
+  return {
+    ...base,
+    membros,
+    membrosCount: membros,
+    statusMembro:
+      statusMap[id] ??
+      (isDefaultMember ? "MEMBRO" : base.statusMembro ?? "NAO_MEMBRO"),
+    solicitacoesPendentes:
+      override?.solicitacoesPendentes ?? base.solicitacoesPendentes,
+  };
 }

@@ -61,8 +61,6 @@ export function PostCard({
 
   // Filtro/Ordenação de comentários
   const [commentFilter, setCommentFilter] = useState<"recentes" | "curtidos" | "solucoes">("recentes");
-  const [editingClassificationCommentId, setEditingClassificationCommentId] =
-    useState<string | null>(null);
 
   const commentFileInputRef = useRef<HTMLInputElement>(null);
 
@@ -160,23 +158,23 @@ export function PostCard({
   ];
 
   return (
-    <article className="bg-surface-card p-5 rounded-2xl border border-surface-border shadow-card space-y-4 transition-all">
+    <article className="w-full max-w-full overflow-hidden bg-surface-card p-4 sm:p-5 rounded-2xl border border-surface-border shadow-card space-y-4 transition-all">
       {/* Header do Post */}
-      <div className="flex items-start justify-between gap-3">
-        <div className="flex items-center gap-3">
+      <div className="flex items-start justify-between gap-2.5 sm:gap-3">
+        <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
           <div className="w-10 h-10 rounded-xl bg-brand-soft text-brand-dark border border-brand/20 flex items-center justify-center font-bold text-xs shrink-0 shadow-xs">
             {post.avatarText || post.autor.charAt(0)}
           </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <h4 className="text-xs font-bold text-content-primary">
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <h4 className="text-xs font-bold text-content-primary break-words">
                 {post.autor}
               </h4>
-              <span className="text-[10px] font-semibold text-content-secondary bg-surface-subtle px-1.5 py-0.5 rounded border border-surface-border">
+              <span className="text-[10px] font-semibold text-content-secondary bg-surface-subtle px-1.5 py-0.5 rounded border border-surface-border shrink-0">
                 {post.papel}
               </span>
             </div>
-            <p className="text-[11px] text-content-secondary mt-0.5">
+            <p className="text-[11px] text-content-secondary mt-0.5 break-words">
               {post.tipo} • {post.tempo}
               {post.turma && ` • ${post.turma}`}
             </p>
@@ -185,7 +183,7 @@ export function PostCard({
 
         {/* Tag do Tipo de Post */}
         <span
-          className={`text-[10px] font-bold px-3 py-1 rounded-full border shrink-0 ${getTagStyle(
+          className={`text-[11px] sm:text-xs font-bold px-2.5 sm:px-3 py-1 rounded-full border shrink-0 ${getTagStyle(
             post.tipo
           )}`}
         >
@@ -407,13 +405,13 @@ export function PostCard({
 
           {/* Barra de Filtro / Ordenação de Comentários */}
           {post.comentarios.length > 0 && (
-            <div className="flex items-center justify-between text-xs pt-1 pb-1 text-content-secondary">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs pt-1 pb-1 text-content-secondary">
               <span className="font-semibold text-content-primary">
                 Respostas ({post.comentarios.length})
               </span>
 
-              <div className="flex items-center gap-1.5">
-                <Filter className="w-3 h-3 text-content-disabled" />
+              <div className="flex flex-wrap items-center gap-1.5">
+                <Filter className="w-3 h-3 text-content-disabled shrink-0" />
                 <span className="text-[11px]">Classificar por:</span>
                 <button
                   type="button"
@@ -464,19 +462,19 @@ export function PostCard({
               sortedComments.map((c) => (
                 <div
                   key={c.id}
-                  className={`p-3.5 rounded-xl border transition-all ${
+                  className={`w-full max-w-full overflow-hidden p-3.5 rounded-xl border transition-all ${
                     c.classificacao === "Solução"
                       ? "bg-emerald-50/40 border-emerald-200 shadow-xs"
                       : "bg-surface-subtle/80 border-surface-border hover:bg-surface-subtle"
                   }`}
                 >
                   {/* Linha superior: Autor + Classificação do Comentário + Tempo */}
-                  <div className="flex items-start justify-between gap-2 mb-1.5">
-                    <div className="flex items-center gap-2">
-                      <div className="w-6 h-6 rounded-lg bg-surface-card border border-surface-border flex items-center justify-center text-[10px] font-bold text-content-secondary">
+                  <div className="flex flex-wrap items-start justify-between gap-2 mb-1.5">
+                    <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 min-w-0 flex-1">
+                      <div className="w-6 h-6 rounded-lg bg-surface-card border border-surface-border flex items-center justify-center text-[10px] font-bold text-content-secondary shrink-0">
                         {c.avatarText || c.autor.charAt(0)}
                       </div>
-                      <span className="text-xs font-bold text-content-primary">
+                      <span className="text-xs font-bold text-content-primary break-words">
                         {c.autor}
                       </span>
                       <span className="text-[10px] text-content-secondary font-medium">
@@ -488,56 +486,17 @@ export function PostCard({
                       </span>
                     </div>
 
-                    {/* Classificação do Comentário com possibilidade de Alterar/Classificar */}
-                    <div className="relative">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setEditingClassificationCommentId(
-                            editingClassificationCommentId === c.id ? null : c.id
-                          )
-                        }
-                        className={`text-[10px] px-2 py-0.5 rounded-md border flex items-center gap-1 transition-all hover:scale-105 ${getCommentBadgeStyle(
-                          c.classificacao
-                        )}`}
-                        title="Clique para classificar este comentário"
-                      >
-                        {c.classificacao === "Solução" && (
-                          <CheckCircle2 className="w-3 h-3 text-emerald-600" />
-                        )}
-                        <span>{c.classificacao || "Geral"}</span>
-                        <ChevronDown className="w-2.5 h-2.5 opacity-60" />
-                      </button>
-
-                      {/* Dropdown para Reclassificar Comentário */}
-                      {editingClassificationCommentId === c.id && (
-                        <div className="absolute right-0 top-full mt-1 w-36 bg-surface-card border border-surface-border shadow-floating rounded-xl py-1 z-30">
-                          <div className="text-[10px] font-bold text-content-disabled uppercase px-2.5 py-1">
-                            Classificar como
-                          </div>
-                          {availableClassifications.map((item) => (
-                            <button
-                              key={item}
-                              type="button"
-                              onClick={() => {
-                                onChangeCommentClassification(post.id, c.id, item);
-                                setEditingClassificationCommentId(null);
-                              }}
-                              className={`w-full text-left px-2.5 py-1.5 text-xs transition-colors flex items-center justify-between ${
-                                c.classificacao === item
-                                  ? "bg-brand-soft text-brand-dark font-semibold"
-                                  : "text-content-primary hover:bg-surface-subtle"
-                              }`}
-                            >
-                              <span>{item}</span>
-                              {c.classificacao === item && (
-                                <Check className="w-3 h-3 text-brand" />
-                              )}
-                            </button>
-                          ))}
-                        </div>
+                    {/* Badge Estático de Classificação do Comentário */}
+                    <span
+                      className={`shrink-0 text-[10px] px-2 py-0.5 rounded-md border flex items-center gap-1 ${getCommentBadgeStyle(
+                        c.classificacao
+                      )}`}
+                    >
+                      {c.classificacao === "Solução" && (
+                        <CheckCircle2 className="w-3 h-3 text-emerald-600" />
                       )}
-                    </div>
+                      <span>{c.classificacao || "Geral"}</span>
+                    </span>
                   </div>
 
                   {/* Conteúdo do Comentário */}
