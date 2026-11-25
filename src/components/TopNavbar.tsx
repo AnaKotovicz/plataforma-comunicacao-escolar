@@ -175,21 +175,21 @@ export function TopNavbar() {
   }
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-surface-card/95 backdrop-blur-md border-b border-surface-border">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 gap-3 sm:gap-4">
+    <header className="sticky top-0 z-50 w-full max-w-full bg-surface-card/95 backdrop-blur-md border-b border-surface-border">
+      <div className="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16 gap-2 sm:gap-4">
           
           {/* ============================================================== */}
           {/* LADO ESQUERDO: Logótipo + Identificação Institucional          */}
           {/* ============================================================== */}
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             {/* Botão Menu Hambúrguer (Mobile) */}
             <button
               type="button"
               onClick={toggleMobileMenu}
               aria-label={isMobileMenuOpen ? "Fechar menu" : "Abrir menu"}
               aria-expanded={isMobileMenuOpen}
-              className="md:hidden p-2 text-content-secondary hover:text-content-primary hover:bg-surface-subtle rounded-xl border border-surface-border transition-colors"
+              className="md:hidden shrink-0 p-2 text-content-secondary hover:text-content-primary hover:bg-surface-subtle rounded-xl border border-surface-border transition-colors"
             >
               {isMobileMenuOpen ? (
                 <X className="w-5 h-5" />
@@ -299,19 +299,19 @@ export function TopNavbar() {
           {/* ============================================================== */}
           {/* LADO DIREITO: Busca Mobile, Notificações e Perfil              */}
           {/* ============================================================== */}
-          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             {/* Botão de Busca (Mobile < md) */}
             <button
               type="button"
               onClick={() => setIsMobileSearchOpen(!isMobileSearchOpen)}
               aria-label="Abrir pesquisa"
-              className="md:hidden p-2 text-content-secondary hover:text-content-primary hover:bg-surface-subtle rounded-xl border border-transparent hover:border-surface-border transition-colors"
+              className="md:hidden shrink-0 p-2 text-content-secondary hover:text-content-primary hover:bg-surface-subtle rounded-xl border border-transparent hover:border-surface-border transition-colors"
             >
               <Search className="w-4 h-4" />
             </button>
 
             {/* Central de Notificações */}
-            <div ref={notificationsRef} className="relative">
+            <div ref={notificationsRef} className="relative shrink-0">
               <button
                 type="button"
                 onClick={() => {
@@ -319,7 +319,7 @@ export function TopNavbar() {
                   setIsProfileOpen(false);
                 }}
                 aria-label={`Notificações: ${unreadCount} não lidas`}
-                className={`relative p-2 text-content-secondary hover:text-content-primary hover:bg-surface-subtle rounded-xl border transition-colors ${
+                className={`relative shrink-0 p-2 text-content-secondary hover:text-content-primary hover:bg-surface-subtle rounded-xl border transition-colors ${
                   isNotificationsOpen
                     ? "bg-surface-subtle border-surface-border text-content-primary"
                     : "border-transparent hover:border-surface-border"
@@ -333,7 +333,7 @@ export function TopNavbar() {
 
               {/* Dropdown de Notificações */}
               {isNotificationsOpen && (
-                <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-surface-card border border-surface-border shadow-floating rounded-xl overflow-hidden z-50">
+                <div className="fixed inset-x-3 top-16 w-auto sm:absolute sm:inset-auto sm:right-0 sm:top-full sm:mt-2 sm:w-96 bg-surface-card border border-surface-border shadow-floating rounded-xl overflow-hidden z-50">
                   <div className="px-4 py-3 border-b border-surface-border flex items-center justify-between bg-surface-subtle/50">
                     <div className="flex items-center gap-2">
                       <h3 className="text-xs font-bold text-content-primary uppercase tracking-wider">
@@ -402,20 +402,20 @@ export function TopNavbar() {
             <div className="hidden sm:block h-5 w-px bg-surface-border my-auto mx-0.5" />
 
             {/* Menu do Perfil de Usuário */}
-            <div ref={profileRef} className="relative">
+            <div ref={profileRef} className="relative shrink-0">
               <button
                 type="button"
                 onClick={() => {
                   setIsProfileOpen(!isProfileOpen);
                   setIsNotificationsOpen(false);
                 }}
-                className={`flex items-center gap-2 p-1.5 rounded-xl border transition-all ${
+                className={`shrink-0 flex items-center gap-1.5 sm:gap-2 p-1.5 rounded-xl border transition-all ${
                   isProfileOpen
                     ? "bg-surface-subtle border-surface-border"
                     : "border-transparent hover:border-surface-border hover:bg-surface-subtle"
                 }`}
               >
-                <div className="w-8 h-8 rounded-lg bg-brand-soft text-brand-dark font-bold text-xs flex items-center justify-center border border-brand/20">
+                <div className="w-8 h-8 rounded-lg bg-brand-soft text-brand-dark font-bold text-xs flex items-center justify-center border border-brand/20 shrink-0">
                   {activeUserInitials}
                 </div>
                 <div className="hidden sm:flex flex-col text-left">
@@ -427,7 +427,7 @@ export function TopNavbar() {
                   </span>
                 </div>
                 <ChevronDown
-                  className={`w-3.5 h-3.5 text-content-secondary transition-transform duration-150 ${
+                  className={`hidden sm:inline w-3.5 h-3.5 text-content-secondary transition-transform duration-150 ${
                     isProfileOpen ? "rotate-180" : ""
                   }`}
                 />
@@ -463,18 +463,22 @@ export function TopNavbar() {
                     </Link>
 
                     <Link
-                      href="#turmas"
+                      href="/comunidades"
                       onClick={() => setIsProfileOpen(false)}
                       className="flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-content-primary hover:bg-surface-subtle rounded-lg transition-colors"
                     >
                       <BookOpen className="w-4 h-4 text-content-secondary" />
                       <span>
-                        {role === "PROFESSOR" ? "Minhas Turmas" : "Minhas Disciplinas"}
+                        {role === "PAI"
+                          ? "Comunidades"
+                          : role === "PROFESSOR"
+                          ? "Minhas Turmas"
+                          : "Minhas Disciplinas"}
                       </span>
                     </Link>
 
                     <Link
-                      href="#configuracoes"
+                      href="/academico/configuracoes"
                       onClick={() => setIsProfileOpen(false)}
                       className="flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-content-primary hover:bg-surface-subtle rounded-lg transition-colors"
                     >
@@ -487,7 +491,7 @@ export function TopNavbar() {
 
                   <div className="space-y-0.5">
                     <Link
-                      href="#ajuda"
+                      href="/academico/central-ajuda"
                       onClick={() => setIsProfileOpen(false)}
                       className="flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-content-secondary hover:text-content-primary hover:bg-surface-subtle rounded-lg transition-colors"
                     >

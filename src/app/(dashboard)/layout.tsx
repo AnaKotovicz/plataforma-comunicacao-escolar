@@ -33,9 +33,9 @@ export default function DashboardLayout({
   return (
     <FeedProvider>
       <TopNavbar />
-      <div className="max-w-7xl mx-auto px-4 pt-6 flex gap-6 h-[calc(100vh-4rem)] overflow-hidden">
+      <div className="w-full max-w-7xl mx-auto px-3 sm:px-4 pt-6 flex gap-6 h-[calc(100vh-4rem)] overflow-hidden overflow-x-hidden">
         <SidebarEsquerda />
-        <main className="flex-1 h-full overflow-hidden flex flex-col">
+        <main className="flex-1 min-w-0 max-w-full h-full overflow-hidden overflow-x-hidden flex flex-col">
           {children}
         </main>
       </div>

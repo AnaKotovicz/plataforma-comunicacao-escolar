@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import {
@@ -8,7 +7,6 @@ import {
   Users,
   HelpCircle,
   User,
-  ChevronDown,
   NotebookText,
   Megaphone,
   Calendar,
@@ -27,7 +25,6 @@ export function SidebarEsquerda() {
   const { role, logout, isMobileMenuOpen, closeMobileMenu } = useRole();
   const router = useRouter();
   const pathname = usePathname();
-  const [isAcademicoOpen, setIsAcademicoOpen] = useState(true);
 
   const canAccessDuvidas = role !== "PAI";
 
@@ -41,18 +38,18 @@ export function SidebarEsquerda() {
   ];
 
   const alunoAcademicoItems = [
-    { id: "agenda", label: "Agenda", icon: NotebookText, href: "/agenda" },
-    { id: "comunicados", label: "Comunicados", icon: Megaphone, href: "/comunicados" },
-    { id: "calendario", label: "Calendário", icon: Calendar, href: "/calendario" },
-    { id: "notas", label: "Notas", icon: ClipboardList, href: "/notas" },
-    { id: "horarios", label: "Horários", icon: Clock, href: "/horarios" },
+    { id: "agenda", label: "Agenda", icon: NotebookText, href: "/academico/agenda" },
+    { id: "comunicados", label: "Comunicados", icon: Megaphone, href: "/academico/comunicados" },
+    { id: "calendario", label: "Calendário", icon: Calendar, href: "/academico/calendario" },
+    { id: "notas", label: "Notas", icon: ClipboardList, href: "/academico/notas" },
+    { id: "horarios", label: "Horários", icon: Clock, href: "/academico/horarios" },
   ];
 
   const professorAcademicoItems = [
-    { id: "turmas", label: "Turmas", icon: BookOpen, href: "/turmas" },
-    { id: "lancamento-notas", label: "Lançamento de Notas", icon: FileCheck, href: "/lancamento-notas" },
-    { id: "diario-classe", label: "Diário de Classe", icon: NotebookPen, href: "/diario-classe" },
-    { id: "horarios", label: "Horários", icon: Clock, href: "/horarios" },
+    { id: "turmas", label: "Turmas", icon: BookOpen, href: "/academico/turmas" },
+    { id: "lancamento-notas", label: "Lançamento de Notas", icon: FileCheck, href: "/academico/lancamento-notas" },
+    { id: "diario-classe", label: "Diário de Classe", icon: NotebookPen, href: "/academico/diario-classe" },
+    { id: "horarios", label: "Horários", icon: Clock, href: "/academico/horarios" },
   ];
 
   const academicoItems =
@@ -63,8 +60,8 @@ export function SidebarEsquerda() {
       : [];
 
   const sistemaItems = [
-    { id: "ocorrencia", label: "Ocorrência", icon: AlertCircle, href: "/ocorrencia" },
-    { id: "configuracoes", label: "Configurações", icon: Settings, href: "/configuracoes" },
+    { id: "ocorrencia", label: "Ocorrência", icon: AlertCircle, href: "/academico/ocorrencias" },
+    { id: "configuracoes", label: "Configurações", icon: Settings, href: "/academico/configuracoes" },
     { id: "sair", label: "Sair", icon: LogOut, href: "/selecionar-perfil" },
   ];
 
@@ -100,97 +97,95 @@ export function SidebarEsquerda() {
         })}
       </nav>
 
-      {/* Card 2 - Dropdown Acadêmico */}
+      {/* Card 2 - Acadêmico */}
       {(role === "ALUNO" || role === "PROFESSOR") && (
         <div className="bg-white p-3 rounded-2xl border border-slate-200/80 shadow-sm">
-          <button
-            type="button"
-            onClick={() => setIsAcademicoOpen(!isAcademicoOpen)}
-            className="w-full font-bold text-slate-700 flex items-center justify-between px-2 py-1.5 transition-colors select-none"
-          >
+          <div className="w-full font-bold text-slate-700 px-2 py-1.5 select-none">
             <span className="text-sm">Acadêmico</span>
-            <ChevronDown
-              className={`w-4 h-4 text-slate-500 transition-transform duration-200 ${
-                isAcademicoOpen ? "rotate-180" : ""
-              }`}
-            />
-          </button>
+          </div>
 
-          {isAcademicoOpen && (
-            <div className="mt-1 space-y-1">
-              {academicoItems.map((item) => {
-                const Icon = item.icon;
-                const isActive = pathname === item.href;
+          <div className="mt-1 space-y-1">
+            {academicoItems.map((item) => {
+              const Icon = item.icon;
+              const isActive =
+                pathname === item.href || pathname.startsWith(`${item.href}/`);
 
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={closeMobileMenu}
-                    className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-semibold text-sm transition-all select-none whitespace-nowrap ${
+              return (
+                <Link
+                  key={item.id}
+                  href={item.href}
+                  onClick={closeMobileMenu}
+                  className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-semibold text-sm transition-all select-none whitespace-nowrap ${
+                    isActive
+                      ? "bg-brand-soft text-brand border border-brand/20"
+                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900 border border-transparent"
+                  }`}
+                >
+                  <Icon
+                    className={`w-5 h-5 shrink-0 ${
                       isActive
-                        ? "bg-brand-soft text-brand border border-brand/20"
-                        : "text-slate-600 hover:bg-slate-50 hover:text-slate-900 border border-transparent"
+                        ? "text-brand stroke-[2.2]"
+                        : "text-slate-500 stroke-[1.8]"
                     }`}
-                  >
-                    <Icon
-                      className={`w-5 h-5 shrink-0 ${
-                        isActive
-                          ? "text-brand stroke-[2.2]"
-                          : "text-slate-500 stroke-[1.8]"
-                      }`}
-                    />
-                    <span>{item.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-          )}
+                  />
+                  <span>{item.label}</span>
+                </Link>
+              );
+            })}
+          </div>
         </div>
       )}
 
-      {/* Card 3 - Sistema & Conta */}
-      {(role === "ALUNO" || role === "PROFESSOR") && (
-        <div className="bg-white p-3 rounded-2xl border border-slate-200/80 shadow-sm space-y-1">
-          {sistemaItems.map((item) => {
-            const Icon = item.icon;
-            const isLogout = item.id === "sair";
-            const isActive = !isLogout && pathname === item.href;
+      {/* Card 3 - Sistema & Conta (Visível em Aluno, Professor e Pai) */}
+      <div className="bg-white p-3 rounded-2xl border border-slate-200/80 shadow-sm space-y-1">
+        {sistemaItems.map((item) => {
+          const Icon = item.icon;
+          const isLogout = item.id === "sair";
+          const isActive =
+            !isLogout &&
+            (pathname === item.href || pathname.startsWith(`${item.href}/`));
 
+          if (isLogout) {
             return (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => {
                   closeMobileMenu();
-                  if (isLogout) {
-                    logout();
-                    router.push("/selecionar-perfil");
-                  }
+                  logout();
+                  router.push("/selecionar-perfil");
                 }}
-                className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-semibold text-sm transition-all select-none whitespace-nowrap ${
-                  isLogout
-                    ? "text-red-600 hover:bg-red-50 hover:text-red-700 border border-transparent"
-                    : isActive
-                    ? "bg-brand-soft text-brand border border-brand/20"
-                    : "text-slate-600 hover:bg-slate-50 hover:text-slate-900 border border-transparent"
-                }`}
+                className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-semibold text-sm transition-all select-none whitespace-nowrap text-red-600 hover:bg-red-50 hover:text-red-700 border border-transparent cursor-pointer"
               >
-                <Icon
-                  className={`w-5 h-5 shrink-0 ${
-                    isLogout
-                      ? "text-red-600 stroke-2"
-                      : isActive
-                      ? "text-brand stroke-[2.2]"
-                      : "text-slate-500 stroke-[1.8]"
-                  }`}
-                />
+                <Icon className="w-5 h-5 shrink-0 text-red-600 stroke-2" />
                 <span>{item.label}</span>
               </button>
             );
-          })}
-        </div>
-      )}
+          }
+
+          return (
+            <Link
+              key={item.id}
+              href={item.href}
+              onClick={closeMobileMenu}
+              className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-semibold text-sm transition-all select-none whitespace-nowrap ${
+                isActive
+                  ? "bg-brand-soft text-brand border border-brand/20"
+                  : "text-slate-600 hover:bg-slate-50 hover:text-slate-900 border border-transparent"
+              }`}
+            >
+              <Icon
+                className={`w-5 h-5 shrink-0 ${
+                  isActive
+                    ? "text-brand stroke-[2.2]"
+                    : "text-slate-500 stroke-[1.8]"
+                }`}
+              />
+              <span>{item.label}</span>
+            </Link>
+          );
+        })}
+      </div>
     </>
   );
 

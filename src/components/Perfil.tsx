@@ -19,24 +19,25 @@ export function Perfil() {
       { id: 4, nome: "Grêmio Estudantil", membros: 48, tipo: "Temática", cor: "bg-orange-50/70 border-orange-200/80" },
     ],
   };
+  const defaultBio =
+    "Apaixonado por Exatas, programação e resolução de desafios. Sempre disponível para ajudar no fórum! 🚀";
+
   const [abaPerfil, setAbaPerfil] = useState("comunidades");
   // Estados do Modal e dos dados editáveis
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [nomeEditado, setNomeEditado] = useState(perfil.nome);
-  const [subtituloEditado, setSubtituloEditado] = useState(perfil.subtitulo);
+  const [bio, setBio] = useState(defaultBio);
   const [statusEditado, setStatusEditado] = useState("Online");
 
   // Estados temporários enquanto digita no formulário
   const [formNome, setFormNome] = useState(perfil.nome);
-  const [formSubtitulo, setFormSubtitulo] = useState(perfil.subtitulo);
+  const [formBio, setFormBio] = useState(defaultBio);
   const [formStatus, setFormStatus] = useState("Online");
 
   // Sincroniza se você trocar entre Aluno / Professor / Pai na barra do topo
   useEffect(() => {
     setNomeEditado(perfil.nome);
-    setSubtituloEditado(perfil.subtitulo);
     setFormNome(perfil.nome);
-    setFormSubtitulo(perfil.subtitulo);
   }, [tipoUsuario]);
 
   // Gera as iniciais automaticamente (ex: "Pedro Marques" -> "PM")
@@ -49,7 +50,7 @@ export function Perfil() {
 
   const abrirModalEdicao = () => {
     setFormNome(nomeEditado);
-    setFormSubtitulo(subtituloEditado);
+    setFormBio(bio);
     setFormStatus(statusEditado);
     setIsModalOpen(true);
   };
@@ -58,7 +59,7 @@ export function Perfil() {
     e.preventDefault();
     if (!formNome.trim()) return;
     setNomeEditado(formNome);
-    setSubtituloEditado(formSubtitulo);
+    setBio(formBio.trim());
     setStatusEditado(formStatus);
     setIsModalOpen(false);
   };
@@ -202,13 +203,13 @@ export function Perfil() {
                 {iniciaisGeradas || perfil.iniciais}
               </div>
 
-              {/* Textos (Nome, Série e Status) */}
+              {/* Textos (Nome, Série Fixa e Status) */}
               <div className="w-full sm:flex-1 min-w-0 sm:pb-2">
                 <h1 className="text-xl sm:text-2xl font-bold text-slate-900 sm:text-white sm:mb-2 whitespace-nowrap truncate">
                   {nomeEditado}
                 </h1>
                 <p className="text-xs text-content-secondary font-medium mt-0.5">
-                  {subtituloEditado}
+                  {perfil.subtitulo}
                 </p>
                 <span className="inline-block mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-600">
                   {statusEditado}
@@ -226,6 +227,13 @@ export function Perfil() {
                 </button>
               </div> {/* Fim do botão Editar Perfil */}
             </div> {/* Fim do Container Flex */}
+
+            {/* Bio / Descrição estilo Instagram */}
+            {bio && (
+              <p className="text-sm text-slate-600 leading-relaxed max-w-2xl mt-2.5">
+                {bio}
+              </p>
+            )}
           </div> {/* Fim da Área de Informações */}
             </div>  {/*Fim dessa parte de card do perfil*/}                
             {/* CARD DE NÍVEL E XP */}
@@ -489,13 +497,32 @@ export function Perfil() {
 
               <div>
                 <label className="block text-xs font-semibold text-content-secondary mb-1">
-                  Turma / Descrição
+                  Turma (Cadastro Escolar)
                 </label>
                 <input
                   type="text"
-                  value={formSubtitulo}
-                  onChange={(e) => setFormSubtitulo(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-surface-border bg-surface-subtle/50 text-sm text-content-primary focus:outline-none focus:border-emerald-500"
+                  value={perfil.subtitulo}
+                  disabled
+                  className="w-full px-3 py-2 rounded-xl border border-surface-border bg-slate-50 text-sm text-slate-500 cursor-not-allowed select-none"
+                />
+              </div>
+
+              <div>
+                <div className="flex items-center justify-between mb-1">
+                  <label className="block text-xs font-semibold text-content-secondary">
+                    Bio / Descrição
+                  </label>
+                  <span className="text-[11px] text-content-secondary">
+                    {formBio.length}/160
+                  </span>
+                </div>
+                <textarea
+                  rows={3}
+                  maxLength={160}
+                  value={formBio}
+                  onChange={(e) => setFormBio(e.target.value)}
+                  placeholder="Escreva uma breve apresentação sobre você, seus interesses ou matérias favoritas..."
+                  className="w-full px-3 py-2 rounded-xl border border-surface-border bg-surface-subtle/50 text-sm text-content-primary focus:outline-none focus:border-emerald-500 resize-none"
                 />
               </div>
 

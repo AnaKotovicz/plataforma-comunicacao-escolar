@@ -14,6 +14,10 @@ import {
   FileText,
   Download,
   X,
+  LogOut,
+  UserCheck,
+  UserX,
+  Lock,
 } from "lucide-react";
 import { useRole } from "@/context/RoleContext";
 import {
@@ -22,6 +26,9 @@ import {
   ComunidadeItem,
   ComunidadePost,
   getComunidadeById,
+  leaveTematicaComunidade,
+  aprovarSolicitacaoPanela,
+  recusarSolicitacaoPanela,
 } from "@/mocks/comunidadesMock";
 
 const CATEGORIA_STYLES: Record<CategoriaComunidade, string> = {
@@ -41,6 +48,7 @@ export default function ComunidadeDetalhePage({
 
   const [comunidade, setComunidade] = useState<ComunidadeItem | null>(null);
   const [posts, setPosts] = useState<ComunidadePost[]>([]);
+  const [abaAtiva, setAbaAtiva] = useState<"mural" | "solicitacoes">("mural");
   const [novoTexto, setNovoTexto] = useState("");
   const [fixarAviso, setFixarAviso] = useState(false);
   const [anexo, setAnexo] = useState<ComunidadeAnexo | null>(null);
@@ -125,9 +133,52 @@ export default function ComunidadeDetalhePage({
     }));
   };
 
+  const handleSairComunidade = () => {
+    if (!comunidade) return;
+    leaveTematicaComunidade(comunidade.id);
+    router.push("/comunidades");
+  };
+
+  const handleAprovarSolicitacao = (solicitacaoId: string) => {
+    if (!comunidade) return;
+    const atualizada = aprovarSolicitacaoPanela(comunidade.id, solicitacaoId);
+    if (atualizada) {
+      setComunidade(atualizada);
+    }
+  };
+
+  const handleRecusarSolicitacao = (solicitacaoId: string) => {
+    if (!comunidade) return;
+    const atualizada = recusarSolicitacaoPanela(comunidade.id, solicitacaoId);
+    if (atualizada) {
+      setComunidade(atualizada);
+    }
+  };
+
   if (!comunidade) {
     return null;
   }
+
+  const currentUserName =
+    role === "PROFESSOR"
+      ? "Carlos Mendes"
+      : role === "PAI"
+      ? "Roberto Marques"
+      : "Pedro Marques";
+
+  const isPanelaAdmin =
+    comunidade.categoria === "Panela" &&
+    role !== "PAI" &&
+    (comunidade.isCriador === true ||
+      comunidade.criadorNome === currentUserName);
+
+  const isTematicaMembro =
+    (comunidade.categoria === "Temática" ||
+      (comunidade.categoria === "Panela" && !isPanelaAdmin)) &&
+    role !== "PAI" &&
+    comunidade.statusMembro !== "NAO_MEMBRO";
+
+  const solicitacoesPendentes = comunidade.solicitacoesPendentes ?? [];
 
   return (
     <div className="h-full overflow-y-auto pb-10 pr-2 space-y-6">
@@ -170,30 +221,148 @@ export default function ComunidadeDetalhePage({
               )}
             </div>
 
-            <div className="flex items-center gap-2 bg-slate-50 border border-slate-200/80 px-3.5 py-2 rounded-xl shrink-0">
-              <Users className="w-4 h-4 text-brand" />
-              <span className="text-xs font-semibold text-slate-700">
-                {comunidade.membros} membros
-              </span>
+            <div className="flex items-center gap-2.5 shrink-0 flex-wrap">
+              <div className="flex items-center gap-2 bg-slate-50 border border-slate-200/80 px-3.5 py-2 rounded-xl">
+                <Users className="w-4 h-4 text-brand" />
+                <span className="text-xs font-semibold text-slate-700">
+                  {comunidade.membros} membros
+                </span>
+              </div>
+
+              {isTematicaMembro && (
+                <button
+                  type="button"
+                  onClick={handleSairComunidade}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:text-red-600 hover:border-red-200 hover:bg-red-50 transition-colors cursor-pointer"
+                >
+                  <LogOut className="w-3.5 h-3.5" />
+                  <span>Sair da Comunidade</span>
+                </button>
+              )}
             </div>
           </div>
 
-          {comunidade.responsavel && (
-            <div className="mt-4 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs text-slate-500">
-              <ShieldCheck className="w-4 h-4 text-brand" />
-              <span>
-                Responsável:{" "}
-                <strong className="text-slate-700">
-                  {comunidade.responsavel}
-                </strong>
-              </span>
-            </div>
-          )}
+          <div className="mt-4 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+            {comunidade.responsavel && (
+              <div className="flex items-center gap-2 text-xs text-slate-500">
+                <ShieldCheck className="w-4 h-4 text-brand" />
+                <span>
+                  Responsável:{" "}
+                  <strong className="text-slate-700">
+                    {comunidade.responsavel}
+                  </strong>
+                </span>
+              </div>
+            )}
+
+            {isPanelaAdmin && (
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setAbaAtiva("mural")}
+                  className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
+                    abaAtiva === "mural"
+                      ? "bg-brand text-white"
+                      : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                  }`}
+                >
+                  Mural
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setAbaAtiva("solicitacoes")}
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
+                    abaAtiva === "solicitacoes"
+                      ? "bg-amber-500 text-white"
+                      : "bg-amber-50 border border-amber-200 text-amber-800 hover:bg-amber-100"
+                  }`}
+                >
+                  <Lock className="w-3.5 h-3.5" />
+                  <span>Solicitações</span>
+                  <span
+                    className={`px-1.5 py-0.2 rounded-full text-[10px] font-bold ${
+                      abaAtiva === "solicitacoes"
+                        ? "bg-white text-amber-700"
+                        : "bg-amber-500 text-white"
+                    }`}
+                  >
+                    {solicitacoesPendentes.length}
+                  </span>
+                </button>
+              </div>
+            )}
+          </div>
         </div>
       </div>
 
-      {/* Caixa de Publicação (ALUNO e PROFESSOR) ou Aviso Somente Leitura (PAI) */}
-      {role === "PAI" ? (
+      {/* Aba de Solicitações de Entrada (Exclusiva para ADM de Panela) */}
+      {isPanelaAdmin && abaAtiva === "solicitacoes" && (
+        <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-4">
+          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div>
+              <h2 className="text-sm font-bold text-slate-900">
+                Solicitações de Entrada na Panela ({solicitacoesPendentes.length})
+              </h2>
+              <p className="text-xs text-slate-500 mt-0.5">
+                Aprove ou recuse pedidos de participação nesta comunidade privada.
+              </p>
+            </div>
+          </div>
+
+          {solicitacoesPendentes.length === 0 ? (
+            <div className="p-8 text-center text-xs text-slate-500 border border-dashed border-slate-200 rounded-xl">
+              Nenhuma solicitação pendente no momento.
+            </div>
+          ) : (
+            <div className="divide-y divide-slate-100">
+              {solicitacoesPendentes.map((sol) => (
+                <div
+                  key={sol.id}
+                  className="py-3.5 flex flex-wrap items-center justify-between gap-4"
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="w-9 h-9 rounded-xl bg-amber-100 text-amber-800 font-bold text-xs flex items-center justify-center shrink-0">
+                      {sol.iniciais}
+                    </div>
+                    <div>
+                      <p className="text-sm font-bold text-slate-900">
+                        {sol.nome}
+                      </p>
+                      <p className="text-xs text-slate-500">
+                        {sol.turma} • Solicitado {sol.data}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => handleAprovarSolicitacao(sol.id)}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-brand text-white hover:bg-brand-hover text-xs font-semibold transition-colors cursor-pointer"
+                    >
+                      <UserCheck className="w-3.5 h-3.5" />
+                      <span>Aprovar</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleRecusarSolicitacao(sol.id)}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border border-slate-200 text-slate-600 hover:text-red-600 hover:border-red-200 hover:bg-red-50 text-xs font-semibold transition-colors cursor-pointer"
+                    >
+                      <UserX className="w-3.5 h-3.5" />
+                      <span>Recusar</span>
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {(!isPanelaAdmin || abaAtiva === "mural") && (
+        <>
+          {/* Caixa de Publicação (ALUNO e PROFESSOR) ou Aviso Somente Leitura (PAI) */}
+          {role === "PAI" ? (
         <div className="bg-amber-50/80 border border-amber-200 rounded-2xl p-4 flex items-center gap-3">
           <div className="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
             <Eye className="w-4 h-4" />
@@ -426,6 +595,8 @@ export default function ComunidadeDetalhePage({
           })
         )}
       </div>
+        </>
+      )}
     </div>
   );
 }
