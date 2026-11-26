@@ -1,6 +1,6 @@
 # Cepidit 🚀 - Plataforma Social Educacional
 
-O **Cepidit** é uma plataforma educacional moderna projetada para conectar Alunos, Professores e Pais/Responsáveis em uma única interface adaptativa e intuitiva.
+O **Cepidit** é uma plataforma educacional moderna projetada para conectar Alunos, Professores e Pais/Responsáveis em uma única interface adaptativa e intuitiva, inspirada em conceitos de comunidades e fóruns como o Reddit
 
 ---
 
