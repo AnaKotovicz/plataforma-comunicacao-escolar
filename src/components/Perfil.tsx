@@ -1,8 +1,642 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Link from "next/link";
 import { useRole } from "../context/RoleContext";
-import { Star, Check, MessageSquare, Users, Zap, Handshake, Trophy, Flame, X, Construction } from "lucide-react";
+import {
+  Star,
+  Check,
+  MessageSquare,
+  Users,
+  Zap,
+  Handshake,
+  Trophy,
+  Flame,
+  X,
+  Mail,
+  Phone,
+  Award,
+  CheckCircle2,
+  Megaphone,
+} from "lucide-react";
+
+function PerfilPai() {
+  const [nome, setNome] = useState("Roberto Marques");
+  const [email, setEmail] = useState("roberto.marques@cepi.edu.br");
+  const [telefone, setTelefone] = useState("(79) 9 9812-3456");
+  const [bio, setBio] = useState(
+    "Acompanhando de perto a jornada escolar do Pedro e do Joaquim no CEPI."
+  );
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const [formNome, setFormNome] = useState(nome);
+  const [formEmail, setFormEmail] = useState(email);
+  const [formTelefone, setFormTelefone] = useState(telefone);
+  const [formBio, setFormBio] = useState(bio);
+
+  const iniciais =
+    nome
+      .split(" ")
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((p) => p[0].toUpperCase())
+      .join("") || "RM";
+
+  const abrirModal = () => {
+    setFormNome(nome);
+    setFormEmail(email);
+    setFormTelefone(telefone);
+    setFormBio(bio);
+    setIsModalOpen(true);
+  };
+
+  const salvarModal = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!formNome.trim()) return;
+    setNome(formNome.trim());
+    setEmail(formEmail.trim() || "roberto.marques@cepi.edu.br");
+    setTelefone(formTelefone.trim() || "(79) 9 9812-3456");
+    setBio(formBio.trim());
+    setIsModalOpen(false);
+  };
+
+  const dependentes = [
+    {
+      id: "pedro",
+      iniciais: "PM",
+      nome: "Pedro Marques",
+      subtitulo: "2º Ano B • Ensino Médio",
+      avatarClass: "bg-blue-600 text-white",
+      metricas: { reputacao: 342, contribuicoes: 58, conquistas: 3 },
+      badges: ["Colaborador Física", "Top Respostas", "Presença 100%"],
+    },
+    {
+      id: "joaquim",
+      iniciais: "JM",
+      nome: "Joaquim Marques",
+      subtitulo: "7º Ano A • Ensino Fundamental",
+      avatarClass: "bg-pink-600 text-white",
+      metricas: { reputacao: 128, contribuicoes: 21, conquistas: 2 },
+      badges: ["Leitor Assíduo", "Xadrez CEPI"],
+    },
+  ];
+
+  return (
+    <div className="flex-1 w-full max-w-full space-y-6">
+      {/* Card Superior do Responsável */}
+      <div className="bg-surface-card rounded-2xl shadow-card border border-surface-border p-6 sm:p-8">
+        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5 min-w-0 flex-1">
+            <div className="w-20 h-20 rounded-full bg-brand text-white font-bold text-2xl flex items-center justify-center shrink-0 shadow-xs">
+              {iniciais}
+            </div>
+
+            <div className="min-w-0 flex-1 space-y-1">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <h1 className="text-xl sm:text-2xl font-bold text-slate-900 break-words">
+                  {nome}
+                </h1>
+                <span className="px-3 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700">
+                  Responsável
+                </span>
+              </div>
+
+              <p className="text-xs sm:text-sm font-medium text-slate-500">
+                Pai de Pedro e Joaquim
+              </p>
+              <p className="text-xs text-slate-400">
+                Responsável • Entrou em fev. 2024
+              </p>
+
+              {bio && (
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed pt-1 max-w-2xl">
+                  {bio}
+                </p>
+              )}
+
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 pt-2 text-xs text-slate-600">
+                <span className="inline-flex items-center gap-1.5 break-all">
+                  <Mail className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                  <span>{email}</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Phone className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                  <span>{telefone}</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={abrirModal}
+            className="self-start px-4 py-1.5 border border-surface-border rounded-xl text-xs font-semibold text-content-secondary hover:bg-surface-subtle hover:text-content-primary transition-colors shrink-0 cursor-pointer"
+          >
+            Editar Perfil
+          </button>
+        </div>
+      </div>
+
+      {/* Seção MEUS FILHOS / DEPENDENTES */}
+      <section className="space-y-4">
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="border-l-4 border-brand pl-2.5 text-xs font-bold tracking-wider text-slate-900 uppercase">
+            MEUS FILHOS / DEPENDENTES
+          </h2>
+          <span className="text-xs text-slate-400 font-medium">
+            2 vinculados
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {dependentes.map((dep) => (
+            <div
+              key={dep.id}
+              className="bg-surface-card rounded-2xl border border-surface-border shadow-card p-5 sm:p-6 flex flex-col justify-between space-y-5"
+            >
+              <div className="space-y-4">
+                {/* Topo do Card do Dependente */}
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <div
+                    className={`w-12 h-12 rounded-full font-bold text-sm flex items-center justify-center shrink-0 shadow-xs ${dep.avatarClass}`}
+                  >
+                    {dep.iniciais}
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="text-base font-bold text-slate-900 truncate">
+                      {dep.nome}
+                    </h3>
+                    <p className="text-xs text-slate-500 mt-0.5">
+                      {dep.subtitulo}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Métricas em 3 Colunas */}
+                <div className="grid grid-cols-3 divide-x divide-slate-100 border-y border-dashed border-slate-200 py-3.5 text-center">
+                  <div className="px-1">
+                    <span className="block text-lg font-bold text-brand">
+                      {dep.metricas.reputacao}
+                    </span>
+                    <span className="text-[11px] text-slate-500">
+                      Reputação
+                    </span>
+                  </div>
+                  <div className="px-1">
+                    <span className="block text-lg font-bold text-brand">
+                      {dep.metricas.contribuicoes}
+                    </span>
+                    <span className="text-[11px] text-slate-500">
+                      Contribuições
+                    </span>
+                  </div>
+                  <div className="px-1">
+                    <span className="block text-lg font-bold text-brand">
+                      {dep.metricas.conquistas}
+                    </span>
+                    <span className="text-[11px] text-slate-500">
+                      Conquistas
+                    </span>
+                  </div>
+                </div>
+
+                {/* Badges com Ícone de Medalha */}
+                <div className="flex flex-wrap gap-2">
+                  {dep.badges.map((badge) => (
+                    <span
+                      key={badge}
+                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border border-emerald-400 bg-emerald-50/60 text-emerald-700"
+                    >
+                      <Award className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                      <span>{badge}</span>
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              {/* Rodapé do Card do Dependente */}
+              <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 pt-1">
+                <Link
+                  href="/academico/notas"
+                  className="flex-1 text-center py-2 px-3 rounded-xl border border-brand text-brand hover:bg-brand-soft text-xs font-bold transition-colors"
+                >
+                  Ver perfil acadêmico
+                </Link>
+                <Link
+                  href="/comunidades"
+                  className="py-2 px-4 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-900 text-xs font-semibold transition-colors text-center"
+                >
+                  Comunidades
+                </Link>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Modal Editar Perfil do Responsável */}
+      {isModalOpen && (
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+          <div className="bg-surface-card border border-surface-border rounded-2xl shadow-xl max-w-md w-full p-6 space-y-4">
+            <div className="flex items-center justify-between border-b border-surface-border pb-3">
+              <h3 className="text-base font-bold text-content-primary">
+                Editar Perfil do Responsável
+              </h3>
+              <button
+                type="button"
+                onClick={() => setIsModalOpen(false)}
+                className="text-content-secondary hover:text-content-primary p-1 rounded-lg transition-colors"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <form onSubmit={salvarModal} className="space-y-4">
+              <div>
+                <label className="block text-xs font-semibold text-content-secondary mb-1">
+                  Nome Completo
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={formNome}
+                  onChange={(e) => setFormNome(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl border border-surface-border bg-surface-subtle/50 text-sm text-content-primary focus:outline-none focus:border-emerald-500"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-content-secondary mb-1">
+                  E-mail de Contato
+                </label>
+                <input
+                  type="email"
+                  required
+                  value={formEmail}
+                  onChange={(e) => setFormEmail(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl border border-surface-border bg-surface-subtle/50 text-sm text-content-primary focus:outline-none focus:border-emerald-500"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-content-secondary mb-1">
+                  Telefone / WhatsApp
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={formTelefone}
+                  onChange={(e) => setFormTelefone(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl border border-surface-border bg-surface-subtle/50 text-sm text-content-primary focus:outline-none focus:border-emerald-500"
+                />
+              </div>
+
+              <div>
+                <div className="flex items-center justify-between mb-1">
+                  <label className="block text-xs font-semibold text-content-secondary">
+                    Bio / Observação (opcional)
+                  </label>
+                  <span className="text-[11px] text-content-secondary">
+                    {formBio.length}/160
+                  </span>
+                </div>
+                <textarea
+                  rows={3}
+                  maxLength={160}
+                  value={formBio}
+                  onChange={(e) => setFormBio(e.target.value)}
+                  placeholder="Adicione uma breve apresentação ou observação de contato..."
+                  className="w-full px-3 py-2 rounded-xl border border-surface-border bg-surface-subtle/50 text-sm text-content-primary focus:outline-none focus:border-emerald-500 resize-none"
+                />
+              </div>
+
+              <div className="flex items-center justify-end gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setIsModalOpen(false)}
+                  className="px-4 py-2 rounded-xl border border-surface-border text-xs font-semibold text-content-secondary hover:bg-surface-subtle transition-colors"
+                >
+                  Cancelar
+                </button>
+                <button
+                  type="submit"
+                  className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-semibold transition-colors"
+                >
+                  Salvar Alterações
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function PerfilProfessor() {
+  const [nome, setNome] = useState("Prof. Carlos Mendes");
+  const [bio, setBio] = useState(
+    "Docente de Física do Ensino Médio no CEPI. Coordenador de laboratório e preparatório para Olimpíada Brasileira de Física (OBF) e ENEM."
+  );
+  const [status, setStatus] = useState("Online");
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const [formNome, setFormNome] = useState(nome);
+  const [formBio, setFormBio] = useState(bio);
+  const [formStatus, setFormStatus] = useState(status);
+
+  const turmasVinculadas = [
+    "Física 1º A",
+    "Física 1º B",
+    "Física 2º A",
+    "Física 2º B",
+    "Física 3º A",
+    "Física 3º B",
+  ];
+
+  const metricasDocentes = [
+    { valor: 48, label: "Respostas Validadas" },
+    { valor: 3, label: "Comunidades Criadas" },
+    { valor: 6, label: "Turmas Ativas" },
+    { valor: 127, label: "Publicações" },
+  ];
+
+  const contribuicoesRecentes = [
+    {
+      id: "cr-1",
+      icone: Check,
+      texto: "Validou resposta de Pedro Marques",
+      tempo: "há 3h",
+      textClass: "text-emerald-600 font-semibold",
+      iconClass: "text-slate-700",
+    },
+    {
+      id: "cr-2",
+      icone: Megaphone,
+      texto: "Publicou desafio de Cinemática para todas as turmas",
+      tempo: "há 45min",
+      textClass: "text-slate-600 font-medium",
+      iconClass: "text-slate-400",
+    },
+    {
+      id: "cr-3",
+      icone: Check,
+      texto: "Validou resposta sobre MRU e MRUV",
+      tempo: "há 1d",
+      textClass: "text-emerald-600 font-semibold",
+      iconClass: "text-slate-700",
+    },
+    {
+      id: "cr-4",
+      icone: Users,
+      texto: "Criou comunidade 'Olimpíada de Física 2026'",
+      tempo: "há 3d",
+      textClass: "text-blue-600 font-semibold",
+      iconClass: "text-amber-600",
+    },
+  ];
+
+  const abrirModal = () => {
+    setFormNome(nome);
+    setFormBio(bio);
+    setFormStatus(status);
+    setIsModalOpen(true);
+  };
+
+  const salvarModal = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!formNome.trim()) return;
+    setNome(formNome.trim());
+    setBio(formBio.trim());
+    setStatus(formStatus);
+    setIsModalOpen(false);
+  };
+
+  return (
+    <div className="flex-1 w-full max-w-full space-y-6">
+      {/* Card Superior do Docente */}
+      <div className="bg-surface-card rounded-2xl shadow-card border border-surface-border p-6 sm:p-8">
+        <div className="flex flex-col sm:flex-row items-start justify-between gap-4">
+          <div className="flex flex-col sm:flex-row items-start gap-5 min-w-0 flex-1 w-full">
+            {/* Avatar Circular CM com Selo Verificado */}
+            <div className="relative shrink-0">
+              <div className="w-24 h-24 rounded-full bg-brand text-white font-bold text-3xl flex items-center justify-center border-4 border-emerald-100 shadow-xs">
+                CM
+              </div>
+              <div
+                className="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-brand text-white border-2 border-white flex items-center justify-center shadow-xs"
+                title="Professor Verificado"
+              >
+                <CheckCircle2 className="w-4 h-4" />
+              </div>
+            </div>
+
+            {/* Bloco de Informações do Docente */}
+            <div className="min-w-0 flex-1 w-full space-y-3">
+              <div>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <h1 className="text-xl sm:text-2xl font-bold text-slate-900 break-words">
+                    {nome}
+                  </h1>
+                  <span className="inline-flex items-center gap-1 px-3 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700">
+                    ✓ Professor Verificado
+                  </span>
+                  <span className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-600">
+                    {status}
+                  </span>
+                </div>
+
+                <p className="text-sm font-medium text-slate-500 mt-1">
+                  Física — Ensino Médio
+                </p>
+                <p className="text-xs text-slate-400 mt-0.5 break-all">
+                  carlos.mendes@cepidit.edu.br
+                </p>
+
+                {bio && (
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-2xl mt-2">
+                    {bio}
+                  </p>
+                )}
+              </div>
+
+              {/* Seção TURMAS VINCULADAS */}
+              <div className="pt-1 space-y-2">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                  TURMAS VINCULADAS
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {turmasVinculadas.map((turma) => (
+                    <span
+                      key={turma}
+                      className="px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/60"
+                    >
+                      {turma}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              {/* Cards de Métricas Docentes */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                {metricasDocentes.map((m) => (
+                  <div
+                    key={m.label}
+                    className="rounded-xl bg-slate-50/90 border border-slate-100 p-3.5 text-center"
+                  >
+                    <span className="block text-xl font-bold text-slate-900">
+                      {m.valor}
+                    </span>
+                    <span className="text-[11px] text-slate-500 font-medium">
+                      {m.label}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={abrirModal}
+            className="self-start px-4 py-1.5 border border-surface-border rounded-xl text-xs font-semibold text-content-secondary hover:bg-surface-subtle hover:text-content-primary transition-colors shrink-0 cursor-pointer"
+          >
+            Editar Perfil
+          </button>
+        </div>
+      </div>
+
+      {/* Seção Contribuições Recentes */}
+      <section className="space-y-4">
+        <div className="pb-2.5 border-b border-slate-200">
+          <h2 className="text-base font-bold text-slate-900">
+            Contribuições Recentes
+          </h2>
+        </div>
+
+        <div className="space-y-2.5">
+          {contribuicoesRecentes.map((item) => {
+            const Icon = item.icone;
+            return (
+              <div
+                key={item.id}
+                className="flex items-center justify-between gap-3 rounded-xl border border-slate-100 bg-white px-4 py-3.5 shadow-2xs"
+              >
+                <div className="flex items-center gap-3 min-w-0 flex-1">
+                  <Icon className={`w-4 h-4 shrink-0 ${item.iconClass}`} />
+                  <span className={`text-xs sm:text-sm break-words ${item.textClass}`}>
+                    {item.texto}
+                  </span>
+                </div>
+                <span className="text-xs text-slate-400 shrink-0">
+                  {item.tempo}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Modal Editar Perfil do Professor */}
+      {isModalOpen && (
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+          <div className="bg-surface-card border border-surface-border rounded-2xl shadow-xl max-w-md w-full p-6 space-y-4">
+            <div className="flex items-center justify-between border-b border-surface-border pb-3">
+              <h3 className="text-base font-bold text-content-primary">
+                Editar Perfil Docente
+              </h3>
+              <button
+                type="button"
+                onClick={() => setIsModalOpen(false)}
+                className="text-content-secondary hover:text-content-primary p-1 rounded-lg transition-colors"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <form onSubmit={salvarModal} className="space-y-4">
+              <div>
+                <label className="block text-xs font-semibold text-content-secondary mb-1">
+                  Nome de Exibição
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={formNome}
+                  onChange={(e) => setFormNome(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl border border-surface-border bg-surface-subtle/50 text-sm text-content-primary focus:outline-none focus:border-emerald-500"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-content-secondary mb-1">
+                  Disciplina (Cadastro Escolar)
+                </label>
+                <input
+                  type="text"
+                  value="Física — Ensino Médio"
+                  disabled
+                  className="w-full px-3 py-2 rounded-xl border border-surface-border bg-slate-50 text-sm text-slate-500 cursor-not-allowed select-none"
+                />
+              </div>
+
+              <div>
+                <div className="flex items-center justify-between mb-1">
+                  <label className="block text-xs font-semibold text-content-secondary">
+                    Bio Docente
+                  </label>
+                  <span className="text-[11px] text-content-secondary">
+                    {formBio.length}/160
+                  </span>
+                </div>
+                <textarea
+                  rows={3}
+                  maxLength={160}
+                  value={formBio}
+                  onChange={(e) => setFormBio(e.target.value)}
+                  placeholder="Escreva uma breve apresentação sobre sua área de docência..."
+                  className="w-full px-3 py-2 rounded-xl border border-surface-border bg-surface-subtle/50 text-sm text-content-primary focus:outline-none focus:border-emerald-500 resize-none"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-content-secondary mb-1">
+                  Status Atual
+                </label>
+                <select
+                  value={formStatus}
+                  onChange={(e) => setFormStatus(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl border border-surface-border bg-surface-card text-sm text-content-primary focus:outline-none focus:border-emerald-500"
+                >
+                  <option value="Online">Online</option>
+                  <option value="Em aula">Em aula</option>
+                  <option value="Plantão de dúvidas">Plantão de dúvidas</option>
+                  <option value="Ocupado">Ocupado</option>
+                </select>
+              </div>
+
+              <div className="flex items-center justify-end gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setIsModalOpen(false)}
+                  className="px-4 py-2 rounded-xl border border-surface-border text-xs font-semibold text-content-secondary hover:bg-surface-subtle transition-colors"
+                >
+                  Cancelar
+                </button>
+                <button
+                  type="submit"
+                  className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-semibold transition-colors"
+                >
+                  Salvar Alterações
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
 
 export function Perfil() {
   const { role } = useRole();
@@ -158,32 +792,13 @@ export function Perfil() {
     },
   ];
 
-  // Tela provisória para Professor e Responsável enquanto o layout não é definido
-  if (tipoUsuario !== "ALUNO") {
-    const tituloRole =
-      tipoUsuario === "PROFESSOR" ? "Perfil do Professor" : "Perfil do Responsável";
+  // Renderização específica por perfil para Professor e Pai/Responsável
+  if (tipoUsuario === "PROFESSOR") {
+    return <PerfilProfessor />;
+  }
 
-    return (
-      <div className="flex-1 w-full">
-        <div className="bg-surface-card rounded-2xl shadow-card border border-surface-border p-10 flex flex-col items-center text-center space-y-3 w-full">
-          <div className="w-14 h-14 rounded-full bg-amber-500/15 text-amber-600 flex items-center justify-center mb-1">
-            <Construction className="w-7 h-7" />
-          </div>
-
-          <h2 className="text-lg font-bold text-content-primary">
-            {tituloRole} em construção
-          </h2>
-
-          <p className="text-xs text-content-secondary max-w-md leading-relaxed">
-            Estamos preparando uma área exclusiva com informações e funcionalidades personalizadas para este perfil. Em breve estará disponível!
-          </p>
-
-          <span className="inline-block px-3 py-1 rounded-full text-[11px] font-semibold bg-surface-subtle border border-surface-border text-content-secondary">
-            Em desenvolvimento • Cepidit
-          </span>
-        </div>
-      </div>
-    );
+  if (tipoUsuario === "PAI") {
+    return <PerfilPai />;
   }
 
   return (

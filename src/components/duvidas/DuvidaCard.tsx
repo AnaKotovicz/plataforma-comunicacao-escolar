@@ -2,12 +2,21 @@
 
 import Link from "next/link";
 import { Duvida } from "@/mocks/duvidasMock";
+import { getPerfilHref } from "@/mocks/perfisPublicosMock";
+import { useRole } from "@/context/RoleContext";
 
 interface DuvidaCardProps {
   duvida: Duvida;
 }
 
 export function DuvidaCard({ duvida }: DuvidaCardProps) {
+  const { role } = useRole();
+  const currentUserName =
+    role === "PROFESSOR"
+      ? "Carlos Mendes"
+      : role === "PAI"
+      ? "Roberto Marques"
+      : "Pedro Marques";
   const {
     id,
     titulo,
@@ -75,8 +84,15 @@ export function DuvidaCard({ duvida }: DuvidaCardProps) {
         </div>
 
         <p className="text-xs text-slate-400">
-          por <span className="text-slate-500 font-medium">{autor}</span> ·{" "}
-          {tempoFormatado} · {visualizacoes} visualizações
+          por{" "}
+          <Link
+            href={getPerfilHref(autor, currentUserName)}
+            onClick={(e) => e.stopPropagation()}
+            className="text-slate-600 font-semibold hover:underline hover:text-emerald-600 transition-colors"
+          >
+            {autor}
+          </Link>{" "}
+          · {tempoFormatado} · {visualizacoes} visualizações
         </p>
       </div>
     </article>

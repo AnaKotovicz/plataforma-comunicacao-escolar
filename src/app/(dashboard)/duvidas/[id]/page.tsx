@@ -1,7 +1,9 @@
 "use client";
 
 import React, { use, useState, useEffect, useRef } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { getPerfilHref } from "@/mocks/perfisPublicosMock";
 import {
   ThumbsUp,
   CheckCircle2,
@@ -232,9 +234,12 @@ export default function DuvidaDetalhePage({
 
               <span className="text-xs text-slate-400">
                 por{" "}
-                <strong className="text-slate-700 font-semibold">
+                <Link
+                  href={getPerfilHref(duvida.autor, autorNome)}
+                  className="text-slate-700 font-semibold hover:underline hover:text-emerald-600 transition-colors"
+                >
                   {duvida.autor}
-                </strong>{" "}
+                </Link>{" "}
                 · {tempoPergunta}
               </span>
             </div>
@@ -357,8 +362,9 @@ export default function DuvidaDetalhePage({
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5 flex-wrap">
-                    <div
-                      className={`w-8 h-8 rounded-xl font-bold text-xs flex items-center justify-center shrink-0 ${
+                    <Link
+                      href={getPerfilHref(resp.autor, autorNome)}
+                      className={`w-8 h-8 rounded-xl font-bold text-xs flex items-center justify-center shrink-0 hover:ring-2 hover:ring-brand/40 transition-all ${
                         resp.autorRole === "PROFESSOR"
                           ? "bg-brand text-white"
                           : "bg-slate-100 text-slate-700 border border-slate-200"
@@ -369,11 +375,14 @@ export default function DuvidaDetalhePage({
                         .slice(0, 2)
                         .map((n) => n[0])
                         .join("")}
-                    </div>
+                    </Link>
 
-                    <span className="text-sm font-bold text-slate-900">
+                    <Link
+                      href={getPerfilHref(resp.autor, autorNome)}
+                      className="text-sm font-bold text-slate-900 hover:underline hover:text-emerald-600 transition-colors"
+                    >
                       {resp.autor}
-                    </span>
+                    </Link>
 
                     {resp.autorRole === "PROFESSOR" && (
                       <span className="inline-flex items-center gap-1 bg-brand-soft text-brand border border-brand/20 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
