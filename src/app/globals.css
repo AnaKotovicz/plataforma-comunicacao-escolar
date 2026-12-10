@@ -1,7 +1,47 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
+@theme {
+  /* Colors: Brand */
+  --color-brand: #00B74A;
+  --color-brand-hover: #00C853;
+  --color-brand-dark: #008236;
+  --color-brand-soft: #DCFCE7;
+  --color-brand-disabled: #D1D5DC;
+
+  /* Colors: Surface */
+  --color-surface-background: #F3F4F6;
+  --color-surface-card: #FFFFFF;
+  --color-surface-subtle: #F8F9FA;
+  --color-surface-border: #E5E7EB;
+
+  /* Colors: Content */
+  --color-content-primary: #101828;
+  --color-content-secondary: #797F8A;
+  --color-content-disabled: #99A1AF;
+
+  /* Colors: Status */
+  --color-status-success: #008236;
+  --color-status-warning: #A65F00;
+  --color-status-error: #D60700;
+  --color-status-info: #1447E6;
+
+  /* Fonts */
+  --font-sans: var(--font-poppins), sans-serif;
+
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  /* Shadows */
+  --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.06);
+  --shadow-floating: 0 6px 24px rgba(0, 0, 0, 0.12);
+  --shadow-modal: 0 24px 72px rgba(0, 0, 0, 0.24);
+}
+
+html,
 body {
-  @apply bg-slate-900 text-slate-100 min-h-screen;
+  overflow-x: hidden;
+  max-width: 100%;
 }
